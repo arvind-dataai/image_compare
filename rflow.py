@@ -1,4 +1,4 @@
-"""R2 and R3 tabs: identify -> scenes -> image, each step run on its own, each step can be run again.
+"""R2 tab: identify -> scenes -> image, each step run on its own, each step can be run again.
 
   GET  /api/rf/{kind}/options          text models, sizes, default prompts
   GET  /api/rf/{kind}/library          this tab's own scene library (category > subcategory > scenes)
@@ -10,12 +10,9 @@
   POST /api/rf/{kind}/{folder}/pick       choose the scene (tile) that goes to step 3
   POST /api/rf/{kind}/{folder}/image      step 3: your prompt + the chosen scene -> gpt-image-2.5-sunburst, low
 
-kind = "r2", "r3" or "r4". Each has its OWN scene library file (r2_library.json / r3_library.json / r4_library.json).
-R4 = R2 with no prompt in step 3 and a choice of image model (flare or sunburst) and quality (low or medium).
+kind = "r2". It has its own scene library file (r2_library.json).
 
-  R2: the scenes the AI writes are shown as tiles and nothing is saved until you pick one: the PICKED scene is saved in the library.
-  R3: every scene the AI writes is saved in the library at once (status "unused"). Step 2 shows the unused scenes of the photo's
-      category/subcategory from the library; you pick one; it becomes "used" when its image is made. Writing new scenes is optional.
+  The scenes the AI writes are shown as tiles and nothing is saved until you pick one: the PICKED scene is saved in the library.
 
 Step 3 prompt = your prompt, a blank line, then the chosen scene. The photo is sent together with it.
 Stored in outputs/<kind>_<n>_<name>/job.json and listed in History.
@@ -32,10 +29,9 @@ from pathlib import Path
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel
 
-import batch
 import imgchoices
 import main as core
-import scene_library as sl
+import textutil as sl
 from costing import estimate_inr, log_text_cost, text_rate
 
 router = APIRouter()
@@ -44,10 +40,9 @@ HERE = Path(__file__).parent
 DEFAULT_ID = (HERE / "scene_classify_prompt.txt").read_text(encoding="utf-8")
 DEFAULT_SCENE = (HERE / "r_scene_prompt.txt").read_text(encoding="utf-8")
 DEFAULT_B = (HERE / "r1_prompt_b.txt").read_text(encoding="utf-8")
-IMAGE_MODEL, QUALITY = batch.BATCH_MODEL, batch.BATCH_QUALITY
-KINDS = ("r2", "r3", "r4")
-R2LIKE = ("r2", "r4")                 # R4 behaves exactly like R2 (own library), except for step 3
-_FOLDER = re.compile(r"^(r2|r3|r4)_\d+_[A-Za-z0-9_.+\-]+$")
+IMAGE_MODEL, QUALITY = imgchoices.pick("")
+KINDS = ("r2",)
+_FOLDER = re.compile(r"^r2_\d+_[A-Za-z0-9_.+\-]+$")
 LOCK = threading.RLock()
 POOL = ThreadPoolExecutor(max_workers=int(__import__("os").getenv("WEB_BATCH_WORKERS", "3")))
 JOBS: dict = {}
@@ -357,30 +352,17 @@ def _parse_scenes(text: str) -> list:
 
 
 def _context_scenes(kind: str, cat: str, sub: str) -> list:
-    sc = LIBS[kind].scenes(cat, sub)
-    if kind in R2LIKE:
-        sc = [s for s in sc if s.get("status") in ("selected", "done")]
-    else:
-        sc = [s for s in sc if s.get("status") in ("unused", "used")]
+    sc = [s for s in LIBS[kind].scenes(cat, sub) if s.get("status") in ("selected", "done")]
     return sc[-CONTEXT_LIMIT:]
 
 
-_SUBLOCKS: dict = {}
-
-
 def _do_scenes(job: dict, i: int, cfg: dict):
-    kind, it = job["kind"], job["items"][i]
+    it = job["items"][i]
     cur = _cur_id(it)
     if not cur:
         _end(job, i, "Run step 1 for this photo first.")
         return
-    if kind == "r3":                      # R3 saves what it writes: photos of one subcategory go one after the other, so each sees the scenes just written
-        with LOCK:
-            lk = _SUBLOCKS.setdefault((cur["category"], cur["subcategory"]), threading.Lock())
-        with lk:
-            _scenes_body(job, i, cfg, cur)
-    else:
-        _scenes_body(job, i, cfg, cur)
+    _scenes_body(job, i, cfg, cur)
 
 
 def _scenes_body(job: dict, i: int, cfg: dict, cur: dict):
@@ -389,7 +371,7 @@ def _scenes_body(job: dict, i: int, cfg: dict, cur: dict):
     cat, sub = cur["category"], cur["subcategory"]
     existing = _context_scenes(kind, cat, sub)
     run = {"n": len(it["scene_runs"]) + 1, "created": _now(), "text_model": cfg["text_model"], "effort": cfg["effort"], "prompt": cfg["prompt"],
-           "id_run": cur["n"], "category": cat, "subcategory": sub, "existing_count": len(existing), "tiles": [], "lib_ids": [], "cost_inr": 0.0}
+           "id_run": cur["n"], "category": cat, "subcategory": sub, "existing_count": len(existing), "tiles": [], "cost_inr": 0.0}
     err = ""
     try:
         listing = ("\n".join(f"{k}. " + s["text"].replace("\n", " | ") for k, s in enumerate(existing, start=1))
@@ -402,9 +384,6 @@ def _scenes_body(job: dict, i: int, cfg: dict, cur: dict):
                                  _image_of(folder, it), _parse_scenes, f"{folder}/{it['input']}")
         run["cost_inr"] = round(cost, 4)
         run["tiles"] = tiles
-        if kind == "r3":                                               # R3 saves every scene it writes, unused until an image is made from it
-            run["lib_ids"] = [lib.add(cat, sub, {"status": "unused", "text": t, "photo": it["orig_name"], "folder": folder,
-                                                 "text_model": cfg["text_model"], "effort": cfg["effort"], "run_n": run["n"]}) for t in tiles]
     except Exception as e:
         err = str(getattr(e, "detail", None) or e)
         run["cost_inr"] = round(getattr(e, "cost", 0.0), 4)
@@ -418,16 +397,10 @@ def _scenes_body(job: dict, i: int, cfg: dict, cur: dict):
 # ---------------------------------------------------------------- step 3: image
 def _scene_of(kind: str, it: dict, sel: dict):
     """(scene text, library id, scene run or None, cost of the run that wrote it for THIS photo) of one chosen scene."""
-    if kind in R2LIKE:
-        run = next((r for r in it["scene_runs"] if r["n"] == sel.get("run")), None)
-        if not run or not 0 <= sel.get("tile", -1) < len(run["tiles"]):
-            raise RuntimeError("A chosen scene no longer exists.")
-        return run["tiles"][sel["tile"]], sel.get("lib_id"), run["n"], run["cost_inr"]
-    s = LIBS[kind].get(sel.get("lib_id", ""))
-    if not s:
+    run = next((r for r in it["scene_runs"] if r["n"] == sel.get("run")), None)
+    if not run or not 0 <= sel.get("tile", -1) < len(run["tiles"]):
         raise RuntimeError("A chosen scene no longer exists.")
-    run = next((r for r in it["scene_runs"] if s["id"] in r.get("lib_ids", [])), None)
-    return s["text"], s["id"], (run["n"] if run else None), (run["cost_inr"] if run else 0.0)
+    return run["tiles"][sel["tile"]], sel.get("lib_id"), run["n"], run["cost_inr"]
 
 
 def _task_done(job: dict, i: int, err: str):
@@ -455,18 +428,13 @@ def _do_image(job: dict, i: int, sel: dict, gen: int, sub: int, subs: int, promp
         text, lib_id, run_n, scene_cost = _scene_of(kind, it, sel)
         label = f"Scene {sub}"
         srun = next((r for r in it["scene_runs"] if r["n"] == run_n), None)
-        scene_tile = (sel.get("tile", 0) + 1) if kind in R2LIKE else ((srun["lib_ids"].index(lib_id) + 1) if srun and lib_id in srun.get("lib_ids", []) else 0)
-        if kind == "r3":
-            s = lib.get(lib_id)
-            key = f"{folder}/{it['input']}"
-            if s.get("status") == "used" and s.get("photo_key") != key:
-                raise RuntimeError("That scene was already used for another photo. Choose another scene.")
+        scene_tile = sel.get("tile", 0) + 1
         prompt_c = (prompt_b.strip() + "\n\n" + text).strip()
         with LOCK:
             n = max(it.get("img_seq", 0), len(it["images"])) + 1
             it["img_seq"] = n
         png, usage = core._generate(_image_of(folder, it), prompt_c, size, model, quality)
-        fname = f"out_{i + 1:03d}_{batch._safe_name(it['orig_name'])}_{n}.png"
+        fname = f"out_{i + 1:03d}_{core.safe_name(it['orig_name'])}_{n}.png"
         cost = core._store(core.OUTPUT_DIR / folder, fname, png, usage, size, model, quality, f"{kind} image | {folder}")
         id_cost = cur["cost_inr"]
         with LOCK:
@@ -481,7 +449,7 @@ def _do_image(job: dict, i: int, sel: dict, gen: int, sub: int, subs: int, promp
             job["size"], job["prompt_b"] = size, prompt_b
             job["image_model"], job["quality"] = model, quality
         if lib_id:
-            lib.update(lib_id, status="used" if kind == "r3" else "done", file=fname, folder=folder, photo=it["orig_name"],
+            lib.update(lib_id, status="done", file=fname, folder=folder, photo=it["orig_name"],
                        photo_key=f"{folder}/{it['input']}")
     except Exception as e:
         err = f"{label}: " + str(getattr(e, "detail", None) or e)
@@ -512,19 +480,7 @@ def _view(job: dict) -> dict:
         if cur:
             sc = lib.scenes(cur["category"], cur["subcategory"])
             it["lib_total"] = len(sc)
-            if kind == "r3":
-                own = {lid: r["n"] for r in it["scene_runs"] for lid in r.get("lib_ids", [])}
-                key = f"{f}/{it['input']}"
-                it["lib_unused"] = [{"id": s["id"], "text": s["text"], "created": s.get("created", ""), "run_n": own.get(s["id"]),
-                                     "photo": s.get("photo", "")} for s in sc if s.get("status") == "unused"]
-                it["lib_mine"] = [s["id"] for s in sc if s.get("status") == "used" and s.get("photo_key") == key]
-            else:
-                it["lib_total"] = len([s for s in sc if s.get("status") in ("selected", "done")])
-        if kind == "r3":
-            it["sel_texts"] = {}
-            for sel in it.get("sels", []):
-                s = lib.get(sel.get("lib_id", ""))
-                it["sel_texts"][sel.get("lib_id", "")] = s["text"] if s else ""
+            it["lib_total"] = len([s for s in sc if s.get("status") in ("selected", "done")])
     return out
 
 
@@ -564,7 +520,7 @@ async def rf_create(kind: str, images: list[UploadFile] = File(...), name: str =
     items = []
     for n, img in enumerate(read, start=1):
         ext = ".png" if img[2] == "image/png" else ".webp" if img[2] == "image/webp" else ".jpg"
-        fname = f"in_{n:03d}_{batch._safe_name(img[0])}{ext}"
+        fname = f"in_{n:03d}_{core.safe_name(img[0])}{ext}"
         (d / fname).write_bytes(img[1])
         items.append({"input": fname, "orig_name": img[0], "id_runs": [], "id_cur": None, "scene_runs": [], "sels": [],
                       "images": [], "running": "", "error": ""})
@@ -668,29 +624,14 @@ def rf_pick(kind: str, folder: str, body: Pick):
         raise HTTPException(409, "This photo is still working.")
     if body.clear:
         with LOCK:
-            if kind in R2LIKE:
-                for sel in it["sels"]:
-                    _drop_sel(job, it, sel, lib)
+            for sel in it["sels"]:
+                _drop_sel(job, it, sel, lib)
             it["sels"] = []
             _save(job)
         return {"ok": True}
     cur = _cur_id(it)
     if not cur:
         raise HTTPException(400, "Run step 1 for this photo first.")
-    if kind == "r3":
-        s = lib.get(body.lib_id or "")
-        if not s:
-            raise HTTPException(400, "Unknown scene.")
-        key = f"{folder}/{it['input']}"
-        if s.get("status") == "used" and s.get("photo_key") != key:
-            raise HTTPException(400, "That scene was already used for another photo.")
-        with LOCK:
-            rest = [x for x in it["sels"] if x.get("lib_id") != s["id"]]
-            if len(rest) == len(it["sels"]):
-                rest.append({"lib_id": s["id"]})
-            it["sels"] = rest
-            _save(job)
-        return {"ok": True}
     run = next((r for r in it["scene_runs"] if r["n"] == body.run), None)
     if not run or body.tile is None or not 0 <= body.tile < len(run["tiles"]):
         raise HTTPException(400, "Unknown scene.")
@@ -711,8 +652,6 @@ def rf_pick(kind: str, folder: str, body: Pick):
 def rf_image(kind: str, folder: str, prompt_b: str = Form(""), size: str = Form("1088x1360"), indexes: str = Form(""), image_choice: str = Form("")):
     job = _get(_kind(kind), folder)
     model, quality = imgchoices.pick(image_choice)
-    if kind == "r4":
-        prompt_b = ""                                     # R4 has no prompt box: the final prompt is the chosen scene alone
     if len(prompt_b) > 30000:
         raise HTTPException(400, "The prompt is too long (limit 30,000 characters).")
     core._check_size(size)
@@ -750,7 +689,7 @@ def list_rows() -> list:
             ts = p.stat().st_mtime
         thumb = next((f"/outputs/{p.name}/{it['images'][-1]['file']}" for it in items if it["images"]), "") or (f"/outputs/{p.name}/{items[0]['input']}" if items else "")
         cats = list(dict.fromkeys(f"{r['category']} > {r['subcategory']}" for it in items for r in it["id_runs"] if not r.get("error") and r.get("category")))
-        models = [f"{r['text_model']} ({r['effort']})" for it in items for r in it["id_runs"] + it["scene_runs"]] + list(dict.fromkeys(f"{r.get('image_model', IMAGE_MODEL)} {r.get('quality', QUALITY)}" for it in items for r in it["images"])) * (job["kind"] == "r4") + [IMAGE_MODEL] * (job["kind"] != "r4")
+        models = [f"{r['text_model']} ({r['effort']})" for it in items for r in it["id_runs"] + it["scene_runs"]] + list(dict.fromkeys(f"{r.get('image_model', IMAGE_MODEL)} {r.get('quality', QUALITY)}" for it in items for r in it["images"]))
         rows.append({
             "type": job["kind"], "flow": job["kind"], "folder": p.name, "created": job["created"], "ts": ts,
             "title": job.get("name") or job["kind"].upper(), "state": "running" if any(it.get("running") for it in items) else "done",

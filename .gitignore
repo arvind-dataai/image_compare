@@ -4,11 +4,6 @@ venv/
 __pycache__/
 *.pyc
 outputs/
-comparisons/
 cost_log*.csv
 *.zip
 .DS_Store
-reviews*.json
-
-scene_library.json
-batch_reviews.json

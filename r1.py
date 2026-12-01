@@ -22,10 +22,9 @@ from pathlib import Path
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel
 
-import batch
 import imgchoices
 import main as core
-import scene_library as lib
+import textutil as lib
 from costing import estimate_inr, log_text_cost, text_rate
 
 router = APIRouter()
@@ -33,7 +32,7 @@ router = APIRouter()
 HERE = Path(__file__).parent
 DEFAULT_B = (HERE / "r1_prompt_b.txt").read_text(encoding="utf-8")
 DEFAULT_A = (HERE / "r1_prompt_a.txt").read_text(encoding="utf-8")
-IMAGE_MODEL, QUALITY = batch.BATCH_MODEL, batch.BATCH_QUALITY
+IMAGE_MODEL, QUALITY = imgchoices.pick("")
 _FOLDER = re.compile(r"^r1_\d+_[A-Za-z0-9_.+\-]+$")
 LOCK = threading.RLock()
 POOL = ThreadPoolExecutor(max_workers=int(__import__("os").getenv("WEB_BATCH_WORKERS", "3")))
@@ -251,7 +250,7 @@ def _do_image(job: dict, i: int, sel: dict, gen: int, sub: int, subs: int, promp
             n = max(it.get("img_seq", 0), len(it["images"])) + 1
             it["img_seq"] = n
         png, usage = core._generate(_image_of(folder, it), prompt_c, size, model, quality)
-        fname = f"out_{i + 1:03d}_{batch._safe_name(it['orig_name'])}_{n}.png"
+        fname = f"out_{i + 1:03d}_{core.safe_name(it['orig_name'])}_{n}.png"
         cost = core._store(core.OUTPUT_DIR / folder, fname, png, usage, size, model, quality, f"r1 image | {folder}")
         with LOCK:
             it["images"].append({"n": n, "gen": gen, "sub": sub, "subs": subs, "created": _now(), "run_n": run["n"], "tile_idx": sel["tile"],
@@ -300,7 +299,7 @@ async def r1_create(images: list[UploadFile] = File(...), name: str = Form("")):
     items = []
     for n, img in enumerate(read, start=1):
         ext = ".png" if img[2] == "image/png" else ".webp" if img[2] == "image/webp" else ".jpg"
-        fname = f"in_{n:03d}_{batch._safe_name(img[0])}{ext}"
+        fname = f"in_{n:03d}_{core.safe_name(img[0])}{ext}"
         (d / fname).write_bytes(img[1])
         items.append({"input": fname, "orig_name": img[0], "runs": [], "sels": [], "images": [], "running": "", "error": ""})
     job = {"folder": d.name, "flow": "r1", "name": name.strip() or "R1", "created": _now(), "size": "1088x1360",

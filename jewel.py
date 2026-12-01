@@ -27,7 +27,6 @@ from pathlib import Path
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel
 
-import batch
 import imgchoices
 import main as core
 from costing import log_text_cost, text_rate
@@ -269,7 +268,7 @@ def _do_image(job: dict, i: int, image_prompt: str, size: str, choice: str):
             n = max(it.get("img_seq", 0), len(it["images"])) + 1
             it["img_seq"] = n
         png, usage = core._generate(_image_of(folder, it), prompt_c, size, model, quality)
-        fname = f"out_{i + 1:03d}_{batch._safe_name(it['orig_name'])}_{n}.png"
+        fname = f"out_{i + 1:03d}_{core.safe_name(it['orig_name'])}_{n}.png"
         cost = core._store(core.OUTPUT_DIR / folder, fname, png, usage, size, model, quality, f"jewellery image | {folder}")
         with LOCK:
             it["images"].append({"n": n, "created": _now(), "run_n": run["n"], "prompt_id": run["prompt_id"], "prompt_title": run["prompt_title"],
@@ -323,7 +322,7 @@ async def jw_create(images: list[UploadFile] = File(...), name: str = Form("")):
     items = []
     for n, img in enumerate(read, start=1):
         ext = ".png" if img[2] == "image/png" else ".webp" if img[2] == "image/webp" else ".jpg"
-        fname = f"in_{n:03d}_{batch._safe_name(img[0])}{ext}"
+        fname = f"in_{n:03d}_{core.safe_name(img[0])}{ext}"
         (d / fname).write_bytes(img[1])
         items.append({"input": fname, "orig_name": img[0], "image_key": hashlib.md5(img[1]).hexdigest(), "runs": [], "cur": 0,
                       "images": [], "running": "", "error": ""})

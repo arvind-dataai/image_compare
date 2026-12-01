@@ -19,7 +19,6 @@ from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
-import batch
 import imgchoices
 import main as core
 
@@ -102,7 +101,7 @@ def _do(job: dict, i: int, prompt: str, size: str, choice: str):
             n = max(it.get("seq", 0), len(it["images"])) + 1
             it["seq"] = n
         png, usage = core._generate(_images_of(folder, it), prompt, size, model, quality)
-        fname = f"out_{i + 1:03d}_{batch._safe_name(it['orig_name'])}_{n}.png"
+        fname = f"out_{i + 1:03d}_{core.safe_name(it['orig_name'])}_{n}.png"
         cost = core._store(core.OUTPUT_DIR / folder, fname, png, usage, size, model, quality, f"image tab | {folder}")
         with LOCK:
             it["images"].append({"n": n, "created": _now(), "prompt": prompt, "size": size, "image_model": model, "quality": quality,
@@ -171,7 +170,7 @@ async def ig_run(images: list[UploadFile] = File(...), prompt: str = Form(...), 
     files = []
     for n, img in enumerate(read, start=1):
         ext = ".png" if img[2] == "image/png" else ".webp" if img[2] == "image/webp" else ".jpg"
-        fname = f"in_{n:03d}_{batch._safe_name(img[0])}{ext}"
+        fname = f"in_{n:03d}_{core.safe_name(img[0])}{ext}"
         (d / fname).write_bytes(img[1])
         files.append((fname, img[0]))
     together = mode == "together" and len(files) > 1

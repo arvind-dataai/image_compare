@@ -1,4 +1,4 @@
-"""The image models you can pick in step 3 of R1-R4: id -> (model, quality). Cost estimates come from costing.estimate_inr."""
+"""The image models you can pick in step 3 of R1 and R2 and in the Jewellery tab: id -> (model, quality). Cost estimates come from costing.estimate_inr."""
 from costing import estimate_inr
 
 CHOICES = {

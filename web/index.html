@@ -12,7 +12,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-app
 .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:14px}
 h1{font-size:22px;margin:0}
-.spent{color:var(--mute);font-size:14px}.spent b{color:var(--ink)}
 nav{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px}
 nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:inherit;font-weight:600;padding:8px 12px;cursor:pointer}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent)}
@@ -22,14 +21,9 @@ h2{font-size:15px;margin:0 0 8px}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media (max-width:760px){.form{grid-template-columns:1fr}}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;flex:1 1 200px}
-.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}
-.opt input{margin-top:4px}
-.opt b{display:block;font-size:14px}.opt span{font-size:12.5px;color:var(--mute)}
 .q{flex:0 1 auto;min-width:96px}
 textarea,select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 textarea{min-height:84px;resize:vertical}
-.count{text-align:right;color:var(--mute);font-size:12px}
 .drop{display:block;border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center;cursor:pointer;color:var(--mute)}
 .drop.over{border-color:var(--accent)}
 .drop img{max-width:100%;max-height:220px;border-radius:8px;display:block;margin:0 auto 6px}
@@ -48,98 +42,45 @@ figcaption{padding:8px 10px;font-size:13px}figcaption b{display:block;font-size:
 .spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s 1s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
 .err{color:var(--err)}
-.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 12px}
-.bar .tot{font-weight:700;margin-right:auto}
 .run h3{margin:0;font-size:15px}.run .folder{color:var(--mute);font-size:12.5px;margin-bottom:2px}.run h3.pr{font-size:16px;margin:0 0 4px;line-height:1.35}.run h3.pr span{color:var(--mute);font-weight:500;font-size:13px}.run .m{color:var(--mute);font-size:13px;margin:2px 0 10px}
 .run .m b{color:var(--ink)}
 .run .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .run .grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .run figcaption{font-size:12px;padding:4px 6px}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 #lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:16px}
 #lb img{max-width:100%;max-height:100%;border-radius:6px}
-.branch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 16px}
-.bh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin:0 0 8px}
-.bh .t{font-size:16px;font-weight:700}
 .chip{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--mute)}
 .chip.run{color:var(--accent);border-color:var(--accent)}.chip.bad{color:var(--err);border-color:var(--err)}
 .box{border:1px solid var(--line);border-radius:8px;padding:4px 12px;margin:0 0 8px;background:var(--bg)}
 .box.prompt{border-color:var(--accent)}
 .box summary{cursor:pointer;font-weight:600;padding:4px 0}
 .box pre{white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;margin:4px 0 8px;font-size:13px;line-height:1.5;font-family:inherit}
-.arrow{color:var(--mute);font-size:13px;margin:2px 0 8px}
 .top{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:12px;align-items:start;margin:0 0 14px}
 @media (max-width:640px){.top{grid-template-columns:1fr}}
-.top .ptxt{padding:2px 4px}.top .ptxt pre{white-space:pre-wrap;margin:4px 0;font-size:14px;line-height:1.5;font-family:inherit}
 .sub{font-size:13px;color:var(--mute);margin:10px 0 4px}
-.opt.off{opacity:.45}
 .rvbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .rvbar label{display:flex;gap:6px;align-items:center;font-size:14px}
 .rvbar input[type=text],.rvbar input:not([type]),.rvbar select{width:auto;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .rvbar .tot{margin-left:auto;color:var(--mute);font-size:14px}
-.rv{display:grid;grid-template-columns:230px 230px 1fr;gap:16px}
 @media (max-width:900px){.rv{grid-template-columns:1fr 1fr}.rv .info{grid-column:1/-1}}
 @media (max-width:520px){.rv{grid-template-columns:1fr}}
-.rv figure img{width:100%;display:block;cursor:zoom-in}.rv figcaption{font-size:12px;color:var(--mute);padding:4px 8px}
-.rv .info h3{margin:0 0 2px;font-size:14px}.rv .info .sm{font-size:12.5px;color:var(--mute);margin-bottom:6px}
-.rv details{border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin:0 0 6px;background:var(--bg)}
-.rv summary{cursor:pointer;font-size:13px;font-weight:600}
-.rv pre{white-space:pre-wrap;font:inherit;font-size:13px;margin:6px 0;max-height:240px;overflow:auto}
-.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 14px;margin-top:8px}
-.qrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;border-bottom:1px dashed var(--line);padding:3px 0}
-.yn{display:flex;gap:4px;flex:none}
-.yn button{border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;border-radius:6px;padding:2px 12px;cursor:pointer}
-.yn button.on.y{background:var(--ok);color:#fff;border-color:var(--ok)}
-.yn button.on.n{background:var(--err);color:#fff;border-color:var(--err)}
-.rv textarea{margin-top:8px;min-height:44px}
 .saved{font-size:13px;min-height:18px}
-.rvact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
 .tag.ok{background:var(--ok);color:#fff}.tag.todo{background:none;border:1px solid var(--line);color:var(--mute);font-weight:600}
-.rv.locked .yn button{pointer-events:none}.rv.locked .yn button:not(.on){opacity:.35}.rv.locked textarea{opacity:.8}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:0 0 14px;background:var(--card)}
 .seg label{padding:7px 20px;cursor:pointer;font-weight:600;color:var(--mute);font-size:14px}
 .seg label:has(input:checked){background:var(--accent);color:var(--accent-ink)}
 .seg input{display:none}
-.hero-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 12px}
-.hero-t{font-size:18px;font-weight:700}
-button.big{font-size:16px;padding:12px 28px}
 button.ghost:disabled{opacity:.45;cursor:not-allowed}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
 @media (max-width:820px){.steps{grid-template-columns:1fr}}
-.stp{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.stp-h{display:flex;gap:10px;align-items:center}
-.stp-h b{font-size:15px}
 .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center}
 .pair{display:grid;grid-template-columns:2fr 1fr;gap:8px}
-.stp .msg:empty,.stp .est:empty{display:none}
-details.adv{padding:10px 16px}
-details.adv>summary{cursor:pointer;font-weight:600;font-size:14.5px}
-details.adv[open]>summary{margin-bottom:10px}
 .stepcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
 .stephead{display:flex;gap:10px;align-items:center;margin:0 0 12px}
 .stephead b{font-size:16px}
 .runrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0}
-.stepres{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-.stepres>h3{margin:0 0 6px;font-size:14px;color:var(--mute)}
-.pr1{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
-.pr1:last-child{border-bottom:0}
-.pr1 figure{flex:none;width:72px}.pr1 figure.big{width:150px}
-.pr1 .body{flex:1;min-width:0}
-.pr1 .nm{font-size:12.5px;color:var(--mute)}
-.sf{margin:0 0 5px;font-size:14px}
-.viewseg{margin:0 0 14px}
-#bscene.allmode .stepcard{border:0;border-radius:0;margin:0;padding:14px 0;border-top:1px solid var(--line);background:none}
-#bscene.allmode .stepcard:first-of-type{border-top:0}
-#bscene.allmode #flow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px 16px 16px;margin-bottom:16px}
-#bscene.allmode .stepcard .runrow,#bscene.allmode .stepres{display:none}
-#allrow{display:none;margin:4px 0 0}
-#bscene.allmode #allrow{display:flex}
-#scResults{display:none}
-#bscene.allmode #scResults{display:block}
-#bscene.allmode .stepcard.s3{padding-bottom:0}
 .hero-lite{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
 .hero-lite .t{font-weight:700;font-size:17px;margin-right:auto}
 .cc{text-align:right;color:var(--mute);font-size:12px;margin:2px 0 0}
@@ -167,10 +108,6 @@ details.adv[open]>summary{margin-bottom:10px}
 .iter .f{margin:0 0 5px;font-size:14px}
 .iter.img{display:flex;gap:12px;align-items:flex-start}
 .iter.img figure{flex:none;width:120px}
-.iter.img .ib{flex:1;min-width:0}
-.hiter{margin-top:10px}
-.hiter td.n,.hiter th.n{text-align:right}
-.hiter tr.grp td{background:var(--bg);font-weight:600;white-space:normal}
 .hide{display:none}
 [hidden]{display:none!important}
 </style>
@@ -181,149 +118,17 @@ details.adv[open]>summary{margin-bottom:10px}
 <div class="card hide" id="rstBox" style="border-color:#c0392b">
  <b>Reset the whole app</b>
  <p class="hint" style="margin:4px 0 8px">Deletes every run, image, History entry and the cost log, and clears everything the server remembers, so the app is completely fresh. This cannot be undone.</p>
- <label class="hint" style="display:block;margin:0 0 8px"><input type="checkbox" id="rstLib"> Also delete the scene libraries (R2, R3, R4 and the old Batch one). Leave this unticked to keep them.</label>
+ <label class="hint" style="display:block;margin:0 0 8px"><input type="checkbox" id="rstLib"> Also delete the R2 scene library. Leave this unticked to keep it.</label>
  <input id="rstTxt" placeholder="Type RESET" style="width:140px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px">
  <button class="primary" id="rstGo" style="margin-left:8px">Reset now</button> <button class="ghost" id="rstNo">Cancel</button> <span class="msg" id="rstMsg"></span>
 </div>
 <nav>
-  <button data-tab="new" hidden>New run</button>
-  <button data-tab="batch" hidden>Batch</button>
   <button data-tab="r1" class="on">R1</button>
   <button data-tab="r2">R2</button>
   <button data-tab="jw">Jewellery</button>
   <button data-tab="ig">Image</button>
-  <button data-tab="r3" hidden>R3</button>
-  <button data-tab="r4" hidden>R4</button>
-  <button data-tab="brev" hidden>Batch review</button>
-  <button data-tab="lib" hidden>Scene library</button>
   <button data-tab="hist">History</button>
 </nav>
-
-<!-- ============ NEW RUN ============ -->
-<section id="tab-new" class="hide">
- <div class="card">
-  <div class="form">
-   <div>
-    <h2>1. Analysis step <span class="hint">(optional: a text model studies the photo and writes the image prompt)</span></h2>
-    <div class="opts" id="tmodels"></div>
-    <div class="sub">Effort: how hard the text model thinks (a model runs once per effort you tick)</div>
-    <div class="opts" id="efforts"></div>
-    <h2 style="margin-top:16px">2. Image models <span class="hint">(pick any)</span></h2>
-    <div class="opts" id="models"></div>
-    <h2 style="margin-top:16px">3. Quality <span class="hint">(pick one or more; Nano Banana: low = 1K, medium = 2K, high = 4K; Muse Image has no quality levels, it always makes one image)</span></h2>
-    <div class="opts" id="quals"></div>
-    <h2 style="margin-top:16px">4. Size</h2>
-    <select id="size"></select>
-   </div>
-   <div>
-    <h2>5. Prompts <span class="hint">(add as many as you like; each one runs on every image)</span></h2>
-    <div id="prompts"></div>
-    <div style="display:flex;gap:8px;align-items:center;margin-top:6px;position:relative">
-      <button type="button" class="ghost" id="padd" style="padding:2px 12px;font-size:16px" title="Add another prompt">+ Add prompt</button>
-      <button type="button" class="ghost" id="recent" style="padding:2px 10px;font-size:13px">Recent prompts</button>
-    </div>
-    <div id="plist" class="hide card" style="margin:8px 0 0;padding:6px;max-height:220px;overflow:auto"></div>
-    <h2 style="margin-top:12px">6. Product images <span class="hint">(add as many as you like)</span></h2>
-    <label class="drop" id="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple class="hide">
-      <div id="dropin">Click or drop images here (PNG, JPEG, WEBP)</div></label>
-    <div id="thumbs" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
-   </div>
-  </div>
-  <div class="go" style="margin-top:16px">
-    <button class="primary" id="run" disabled>Generate</button>
-    <span class="est" id="est"></span>
-    <span class="msg" id="msg"></span>
-  </div>
- </div>
- <div id="result" class="hide card">
-  <div class="bar" id="bar"></div>
-  <div id="rbody"></div>
- </div>
-</section>
-
-<!-- ============ BATCH ============ -->
-<section id="tab-batch" class="hide">
- <div id="bscene">
- <div class="hero-lite">
-  <span class="t" id="scLabel">New run</span>
-  <span class="chip hide" id="scCost"></span>
-  <div class="seg viewseg" style="margin:0">
-   <label><input type="radio" name="sview" value="step" checked>Step by step</label>
-   <label><input type="radio" name="sview" value="all">All steps in one</label>
-  </div>
-  <button class="ghost" id="scNew">Start a new run</button>
- </div>
-
- <div id="flow">
- <div class="stepcard s1">
-  <div class="stephead"><span class="num">1</span><div><b>Step 1: Identify the product</b><div class="hint" style="margin:0">The AI looks at each photo and files it under a category and subcategory</div></div></div>
-  <div class="form">
-   <div>
-    <div id="scUpload">
-     <h2>Product photos <span class="hint">(each photo is its own product)</span></h2>
-     <label class="drop" id="sfdrop"><input type="file" id="sffile" accept="image/png,image/jpeg,image/webp" multiple class="hide">
-       <div>Click or drop the photos here (PNG, JPEG, WEBP)</div></label>
-     <div id="sfthumbs" class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px"></div>
-     <div class="hint" id="sfsel"></div>
-     <input id="sfname" type="text" placeholder="Run name (optional), e.g. red bangles" style="margin-top:8px;width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px">
-    </div>
-    <div id="scHasRun" class="hint hide"></div>
-    <div class="pair" style="margin-top:10px"><div><div class="sub" style="margin:0 0 3px">Text model</div><select id="s1model"></select></div><div><div class="sub" style="margin:0 0 3px">Effort</div><select id="s1eff"></select></div></div>
-   </div>
-   <div>
-    <h2>Prompt A1 <button class="ghost" id="s1reset" style="float:right;padding:2px 10px;font-size:12.5px">Reset to default</button></h2>
-    <textarea id="s1a1" style="min-height:220px"></textarea><div class="cc"><span id="cc_s1a1">0</span> characters</div>
-    <p class="hint">The system adds the list of known categories and the reply format after this text.</p>
-   </div>
-  </div>
-  <div class="runrow"><button class="primary" id="s1run" disabled>Run step 1</button><span class="est" id="s1est"></span><span class="msg" id="s1msg"></span></div>
-  <div class="stepres hide" id="res1"></div>
- </div>
-
- <div class="stepcard s2">
-  <div class="stephead"><span class="num">2</span><div><b>Step 2: Write a new scene</b><div class="hint" style="margin:0">Uses the result of step 1 and the earlier scenes of that subcategory, so the scene is new</div></div></div>
-  <div class="form">
-   <div>
-    <div class="pair"><div><div class="sub" style="margin:0 0 3px">Text model</div><select id="s2model"></select></div><div><div class="sub" style="margin:0 0 3px">Effort</div><select id="s2eff"></select></div></div>
-    <p class="hint">The system gives the model the product (category, subcategory, description) and the earlier scenes. Prompt B is not used here.</p>
-   </div>
-   <div>
-    <h2>Prompt A2 <button class="ghost" id="s2reset" style="float:right;padding:2px 10px;font-size:12.5px">Reset to default</button></h2>
-    <textarea id="s2a2" style="min-height:220px"></textarea><div class="cc"><span id="cc_s2a2">0</span> characters</div>
-    <p class="hint">The system adds the product, the earlier scenes and the reply format after this text.</p>
-   </div>
-  </div>
-  <div class="runrow"><button class="primary" id="s2run" disabled>Run step 2</button><span class="est" id="s2est"></span><span class="msg" id="s2msg"></span></div>
-  <div class="stepres hide" id="res2"></div>
- </div>
-
- <div class="stepcard s3">
-  <div class="stephead"><span class="num">3</span><div><b>Step 3: Make the image</b><div class="hint" style="margin:0">gpt-image-2.5-sunburst, low. Prompt C = your Prompt B with the scene put at {SCENE}</div></div></div>
-  <div class="form">
-   <div>
-    <h2>Prompt B <span class="hint">(write <b>{SCENE}</b> where the scene description should go)</span></h2>
-    <textarea id="s3b" style="min-height:110px" placeholder="e.g. Make a premium advertisement.&#10;{SCENE}&#10;Vertical 4:5, no people."></textarea><div class="cc"><span id="cc_s3b">0</span> characters</div>
-    <p class="hint" style="margin:4px 0 0">No {SCENE} in your text? Then the scene is placed first and your text is added under it.</p>
-    <div class="sub" style="margin:8px 0 3px">Image size</div><select id="s3size"></select>
-   </div>
-   <div>
-    <h2>Prompt C that will be sent <span class="hint">(preview)</span></h2>
-    <div id="s3prev" class="hint">Run step 2 first. The scene plus your Prompt B will show here.</div>
-   </div>
-  </div>
-  <div class="runrow"><button class="primary" id="s3run" disabled>Run step 3</button><span class="est" id="s3est"></span><span class="msg" id="s3msg"></span></div>
-  <div class="stepres hide" id="res3"></div>
- </div>
-
- <div class="go" id="allrow"><button class="primary big" id="scAll" disabled>Run all steps</button><span class="est">Runs step 1, 2 and 3 for every photo, one after the other. Or use the Run buttons in each step.</span></div>
- </div>
- <div id="scResults"></div>
- </div>
-
- <div id="bdetail" class="hide card"></div>
- <h2 style="margin:18px 0 8px">Earlier batches</h2>
- <div id="blist"></div>
-</section>
 
 <!-- ============ R1 ============ -->
 <section id="tab-r1">
@@ -460,44 +265,6 @@ details.adv[open]>summary{margin-bottom:10px}
   <div id="igout" class="hide" style="margin-top:14px"></div>
  </div>
 </section>
-<section id="tab-r3" class="hide"></section>
-<section id="tab-r4" class="hide"></section>
-
-<!-- ============ BATCH REVIEW ============ -->
-<section id="tab-brev" class="hide">
- <div class="card">
-  <div class="rvbar">
-   <label>Batch <select id="brbatch"><option value="">All batches</option></select></label>
-   <label>Show <select id="brstatus"><option value="">All images</option><option value="todo">Not reviewed yet</option><option value="done">Already reviewed</option></select></label>
-   <span class="tot" id="brprog"></span>
-  </div>
-  <div class="rvbar" style="margin-top:10px">
-   <a class="ghost" id="brx1" href="/batch_review.xlsx">Download Excel (with pictures)</a>
-   <a class="ghost" id="brx2" href="/batch_review.xlsx?pictures=0">Excel, links only (small)</a>
-   <label class="chk"><input type="checkbox" id="bronly"> Excel: reviewed images only</label>
-  </div>
-  <p class="hint">This is a separate review sheet for batch runs. Answer the questions, then press <b>Save review</b>. A product can have several images (one for each image run); each is reviewed on its own, and its cost is the chain that made it: identify + the scene run it came from + the image.</p>
- </div>
- <div id="brlist"></div>
-</section>
-
-<!-- ============ SCENE LIBRARY ============ -->
-<section id="tab-lib" class="hide">
- <div class="card">
-  <div class="rvbar">
-   <div class="seg" style="margin:0">
-    <label><input type="radio" name="libsel" value="scene" checked>Batch scene flow</label>
-    <label><input type="radio" name="libsel" value="r2">R2 library</label>
-    <label><input type="radio" name="libsel" value="r3">R3 library</label>
-    <label><input type="radio" name="libsel" value="r4">R4 library</label>
-   </div>
-   <button class="ghost" id="libreload">Refresh</button>
-   <span class="tot" id="libtot"></span>
-  </div>
-  <p class="hint" id="libhint" style="margin:8px 0 0"></p>
- </div>
- <div id="liblist"></div>
-</section>
 
 <!-- ============ HISTORY ============ -->
 <section id="tab-hist" class="hide">
@@ -505,19 +272,13 @@ details.adv[open]>summary{margin-bottom:10px}
   <div class="rvbar">
    <div class="seg" style="margin:0">
     <label><input type="radio" name="hfilter" value="all" checked>All</label>
-    <label><input type="radio" name="hfilter" value="single">Single runs</label>
-    <label><input type="radio" name="hfilter" value="multi">Multi-prompt</label>
-    <label><input type="radio" name="hfilter" value="r1">R1</label>
+            <label><input type="radio" name="hfilter" value="r1">R1</label>
     <label><input type="radio" name="hfilter" value="r2">R2</label>
-    <label><input type="radio" name="hfilter" value="r3">R3</label>
-    <label><input type="radio" name="hfilter" value="r4">R4</label>
-    <label><input type="radio" name="hfilter" value="jw">Jewellery</label>
+            <label><input type="radio" name="hfilter" value="jw">Jewellery</label>
     <label><input type="radio" name="hfilter" value="ig">Image</label>
-    <label><input type="radio" name="hfilter" value="batch">Batch runs</label>
-   </div>
+       </div>
    <input id="hsearch" type="text" placeholder="Search prompt, name, category or folder" style="flex:1;min-width:200px">
    <button class="ghost" id="hreload">Refresh</button>
-   <button class="primary hide" id="hcmp"></button>
    <span class="tot" id="htot"></span>
   </div>
  </div>
@@ -531,7 +292,6 @@ details.adv[open]>summary{margin-bottom:10px}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr=v=>"₹"+Number(v||0).toFixed(2);
-let OPT=null, files=[], poller=null, gpoller=null, gcache={};
 
 async function api(path,opts){
   const r=await fetch(path,opts);
@@ -542,8 +302,8 @@ async function api(path,opts){
 /* ---------- tabs ---------- */
 $$("nav button").forEach(b=>b.onclick=()=>{
   $$("nav button").forEach(x=>x.classList.toggle("on",x===b));
-  ["new","batch","r1","r2","jw","ig","r3","r4","brev","lib","hist"].forEach(t=>$("#tab-"+t).classList.toggle("hide",t!==b.dataset.tab));
-  if(b.dataset.tab==="batch")loadBatches(); if(b.dataset.tab==="r1")r1Init(); if(b.dataset.tab==="jw")jwInit(); if(b.dataset.tab==="ig")igInit(); if(rIsR(b.dataset.tab)&&b.dataset.tab!=="r1")rInit(b.dataset.tab); if(b.dataset.tab==="brev")loadBrev(); if(b.dataset.tab==="lib")loadLib(); if(b.dataset.tab==="hist")loadHist();
+  ["r1","r2","jw","ig","hist"].forEach(t=>$("#tab-"+t).classList.toggle("hide",t!==b.dataset.tab));
+  if(b.dataset.tab==="r1")r1Init(); if(b.dataset.tab==="jw")jwInit(); if(b.dataset.tab==="ig")igInit(); if(b.dataset.tab==="r2")rInit("r2"); if(b.dataset.tab==="hist")loadHist();
 });
 
 /* ---------- lightbox ---------- */
@@ -553,634 +313,11 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#lb").style.display="none"});
 
-/* ---------- form ---------- */
-function checked(name){return $$(`input[name=${name}]:checked`).map(x=>x.value)}
-function plans(){
-  const tm=checked("tmodel"), ef=checked("effort"), out=[];
-  for(const t of tm){const sup=OPT.text_models.find(x=>x.id===t).efforts; for(const x of ef) if(sup.includes(x)) out.push([t,x]);}
-  return out;
-}
-function textCost(t,x){
-  const m=OPT.text_models.find(y=>y.id===t);
-  return (OPT.est_text_in*m.rate_in+(OPT.est_text_out[x]||0)*m.rate_out)/1e6*OPT.usd_to_inr;
-}
-function update(){
-  const m=checked("model"), q=checked("qual"), p=plans(), tm=checked("tmodel");
-  const direct=$("input[name=direct]").checked || !p.length;
-  const mo_=id=>OPT.models.find(y=>y.id===id)||{};
-  const branches=p.length+(direct?1:0), per=m.reduce((a,id)=>a+(mo_(id).no_quality?(m.length?1:0):q.length),0), n=branches*per;
-  const [w,h]=$("#size").value.split("x").map(Number), px=w*h/1048576;
-  const imgEst=branches*m.reduce((a0,id)=>{const mo=OPT.models.find(y=>y.id===id);
-    if(mo&&mo.no_quality) return a0+(mo.est_inr.low||0);
-    return a0+q.reduce((a,x)=>a+(mo&&mo.fixed?(mo.est_inr[x]||0):(OPT.est_inr_1024[x]||0)*px),0)},0);
-  const txtEst=p.reduce((a,[t,x])=>a+textCost(t,x),0);
-  // grey out efforts no ticked model supports
-  $$("#efforts .opt").forEach(l=>{const x=l.querySelector("input").value;
-    l.classList.toggle("off", tm.length>0 && !tm.some(t=>OPT.text_models.find(y=>y.id===t).efforts.includes(x)));});
-  let msg="";
-  if(n&&per){
-    msg=`<b>${p.length}</b> text call${p.length===1?"":"s"} + <b>${n}</b> image${n===1?"":"s"}`
-       +(branches>1?` (${branches} branches × ${per})`:"")
-       +` · rough estimate <b>≈ ${inr(txtEst+imgEst)}</b> (real cost is shown after)`;
-  }
-  const runs=Math.max(1,prompts().length)*Math.max(1,files.length);
-  if(n&&per&&runs>1) msg+=` · <b>${runs}</b> runs (${Math.max(1,prompts().length)} prompt${prompts().length>1?"s":""} × ${Math.max(1,files.length)} image${files.length>1?"s":""}) ≈ <b>${inr((txtEst+imgEst)*runs)}</b> in total`;
-  const over=n>OPT.max_images;
-  if(over) msg+=` <span class="msg">Too many images (limit ${OPT.max_images}). Select fewer options.</span>`;
-  if(tm.length&&!p.length) msg+=` <span class="msg">Tick an effort level that the selected text model supports.</span>`;
-  $("#est").innerHTML=msg;
-  renumber();
-  $("#run").disabled=!(per&&files.length&&prompts().length)||over||(tm.length>0&&!p.length);
-}
-function prompts(){return $$("#prompts textarea").map(t=>t.value.trim()).filter(Boolean)}
-function addPrompt(text=""){
-  const d=document.createElement("div"); d.className="prow"; d.style.marginBottom="8px";
-  d.innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><b class="pn"></b><span class="hint"><span class="pc">0</span> characters</span><span style="flex:1"></span><button type="button" class="ghost pm" title="Remove this prompt" style="padding:0 12px;font-size:18px;line-height:1.4">&minus;</button></div><textarea placeholder="e.g. on a wooden table with morning sunlight"></textarea>`;
-  d.querySelector("textarea").value=text;
-  d.querySelector(".pm").onclick=()=>{d.remove();update()};
-  $("#prompts").appendChild(d); update(); return d.querySelector("textarea");
-}
-function renumber(){
-  const rows=$$("#prompts .prow");
-  rows.forEach((r,i)=>{r.querySelector(".pn").textContent=rows.length>1?"Prompt "+(i+1):"Prompt";
-    r.querySelector(".pm").style.display=rows.length>1?"":"none";
-    r.querySelector(".pc").textContent=r.querySelector("textarea").value.length});
-}
-function drawThumbs(){
-  $("#thumbs").innerHTML=files.map((f,i)=>`<figure style="width:110px;margin:0;position:relative"><img src="${f._url}" alt="" style="width:110px;height:110px;object-fit:cover;border-radius:8px"><button type="button" class="ghost" data-rm="${i}" title="Remove this image" style="position:absolute;top:4px;right:4px;padding:0 8px;font-size:16px;line-height:1.3">&times;</button><figcaption class="hint" style="font-size:12px">${files.length>1?"Image "+(i+1)+" · ":""}${esc(f.name)}</figcaption></figure>`).join("");
-  $("#dropin").textContent=files.length?"Click or drop to add more images":"Click or drop images here (PNG, JPEG, WEBP)";
-}
-function addFiles(list){
-  for(const f of Array.from(list||[])){ if(!/^image\//.test(f.type))continue; f._url=URL.createObjectURL(f); files.push(f); }
-  drawThumbs(); update();
-}
-async function init(){
-  OPT=await api("/api/options");
-  $("#tmodels").innerHTML=`<label class="opt"><input type="checkbox" name="direct" checked><div><b>Direct</b><span>Send my prompt as it is, no text model</span></div></label>`
-    +OPT.text_models.map(t=>`<label class="opt ${t.available?"":"off"}"><input type="checkbox" name="tmodel" value="${esc(t.id)}" ${t.available?"":"disabled"}><div><b>${esc(t.id)}</b><span>${esc(t.label)}${t.available?"":" · not available: add "+esc(t.needs)}</span></div></label>`).join("");
-  $("#efforts").innerHTML=OPT.efforts.map((x,i)=>`<label class="opt q"><input type="checkbox" name="effort" value="${x}" ${x==="low"?"checked":""}><div><b>${x}</b></div></label>`).join("");
-  $("#models").innerHTML=OPT.models.map((m,i)=>`<label class="opt ${m.available?"":"off"}"><input type="checkbox" name="model" value="${esc(m.id)}" ${i===0?"checked":""} ${m.available?"":"disabled"}><div><b>${esc(m.id.replace("gpt-image-","").replace("gemini-",""))}</b><span>${esc(m.label)}${m.available?"":" · not available: add "+esc(m.needs)}</span></div></label>`).join("");
-  $("#quals").innerHTML=OPT.qualities.map((q,i)=>`<label class="opt q"><input type="checkbox" name="qual" value="${q}" ${i===0?"checked":""}><div><b>${q}</b></div></label>`).join("");
-  $("#size").innerHTML=OPT.sizes.map(s=>`<option value="${s.id}">${esc(s.label)}</option>`).join("");
-  document.addEventListener("change",update);
-  $("#prompts").addEventListener("input",update);
-  $("#padd").onclick=()=>addPrompt("").focus();
-  addPrompt("");
-  $("#thumbs").addEventListener("click",e=>{const b=e.target.closest("[data-rm]"); if(b){e.preventDefault(); files.splice(+b.dataset.rm,1); drawThumbs(); update()}});
-  $("#file").onchange=e=>{addFiles(e.target.files); e.target.value=""};
-  const d=$("#drop");
-  ["dragover","dragenter"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add("over")}));
-  ["dragleave","drop"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove("over")}));
-  d.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
-  update();
-}
-
-/* ---------- recent prompts ---------- */
-$("#recent").onclick=async()=>{
-  const box=$("#plist");
-  if(!box.classList.contains("hide")){box.classList.add("hide");return}
-  try{
-    const {prompts:list}=await api("/api/prompts");
-    box.innerHTML=list.length?list.map((p,i)=>`<div class="pitem" data-i="${i}" style="padding:6px 8px;border-bottom:1px solid var(--line);cursor:pointer"><div>${esc(p.prompt)}</div><div class="hint">${esc(p.last_used)} · used in ${p.runs} run${p.runs>1?"s":""}</div></div>`).join(""):'<div class="hint" style="padding:6px">No earlier prompts yet.</div>';
-    box.onclick=e=>{const it=e.target.closest(".pitem");if(!it)return;
-      const empty=$$("#prompts textarea").find(t=>!t.value.trim()); const ta=empty||addPrompt("");
-      ta.value=list[it.dataset.i].prompt;box.classList.add("hide");update()};
-    box.classList.remove("hide");
-  }catch(e){$("#msg").textContent=e.message}
-};
-
-/* ---------- run ---------- */
-$("#run").onclick=async()=>{
-  $("#msg").textContent=""; $("#run").disabled=true;
-  const ps=prompts(), multi=ps.length>1||files.length>1;
-  const fd=new FormData();
-  if(multi){ files.forEach(f=>fd.append("images",f)); ps.forEach(t=>fd.append("prompts",t)); }
-  else { fd.append("image",files[0]); fd.append("prompt",ps[0]); }
-  fd.append("size",$("#size").value);
-  checked("model").forEach(m=>fd.append("models",m)); checked("qual").forEach(q=>fd.append("qualities",q));
-  checked("tmodel").forEach(t=>fd.append("text_models",t)); checked("effort").forEach(x=>fd.append("efforts",x));
-  fd.append("direct",$("input[name=direct]").checked?"true":"false");
-  try{
-    clearTimeout(poller); clearTimeout(gpoller); gcache={};
-    if(multi){
-      const {group}=await api("/api/compare_multi",{method:"POST",body:fd});
-      $("#result").classList.remove("hide"); $("#result").scrollIntoView({behavior:"smooth"});
-      pollGroup(group);
-    }else{
-      const {folder}=await api("/api/compare",{method:"POST",body:fd});
-      $("#result").classList.remove("hide"); $("#result").scrollIntoView({behavior:"smooth"});
-      poll(folder);
-    }
-  }catch(e){$("#msg").textContent=e.message}
-  update();
-};
-/* ---------- image x prompt view: one block per image, one column per prompt ---------- */
-const runOf=async f=>{
-  if(gcache[f])return gcache[f];
-  const j=await api("/api/runs/"+encodeURIComponent(f));
-  if(j.state&&j.state!=="running")gcache[f]=j;
-  return j;
-};
-function cellHtml(e){
-  const j=e.run;
-  if(!j)return e.state==="error"?`<div class="err">${esc(e.error||"Failed")}</div>`:'<div class="hint" style="padding:8px 0">Waiting for its turn...</div>';
-  const f=encodeURIComponent(j.folder), done=j.state==="done";
-  const head=done?`<div class="links" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><span class="chip">${inr(j.total_inr||0)}</span><a class="ghost" target="_blank" href="/outputs/${f}/comparison.html">Comparison</a><a class="ghost" href="/api/runs/${f}/zip">Zip</a></div>`
-    :`<div class="hint" style="margin-bottom:6px">${j.state==="running"?`Working: ${j.done||0}/${j.total||0} steps...`:esc(j.state||"")}</div>`;
-  return head+jobHtml(j,true)+(e.state==="error"&&e.error?`<div class="err">${esc(e.error)}</div>`:"");
-}
-function matrixHtml(entries){
-  const imgs=[], prs=[];
-  entries.forEach(e=>{
-    if(!imgs.some(x=>x.key===e.ikey))imgs.push({key:e.ikey,url:e.url,label:e.label});
-    else{const m=imgs.find(x=>x.key===e.ikey); if(!m.url&&e.url)m.url=e.url}
-    if(!prs.includes(e.prompt))prs.push(e.prompt);
-  });
-  return imgs.map((im,i)=>{
-    const cols=prs.map((p,k)=>{
-      const es=entries.filter(e=>e.ikey===im.key&&e.prompt===p);
-      return `<div class="mcell" style="min-width:0"><div class="mph"><b>Prompt ${k+1}</b><details><summary class="hint" style="cursor:pointer">${esc(p.slice(0,90))}${p.length>90?"...":""}</summary><pre>${esc(p)}</pre></details></div>${es.length?es.map(cellHtml).join(""):'<div class="hint">Not run for this image</div>'}</div>`;
-    }).join("");
-    return `<div class="card mrow" style="margin:0 0 16px"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">${im.url?`<figure style="width:96px;margin:0"><img src="${esc(im.url)}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></figure>`:""}<div><h2 style="margin:0">Image ${i+1}</h2><div class="hint">${esc(im.label||"")}</div></div></div>
-      <div style="overflow-x:auto"><div style="display:grid;grid-template-columns:repeat(${prs.length},minmax(250px,1fr));gap:14px;align-items:start;min-width:${prs.length>1?prs.length*260:0}px">${cols}</div></div></div>`;
-  }).join("");
-}
-function pollMatrix(fetcher){
-  clearTimeout(poller); clearTimeout(gpoller);
-  $("#result").classList.remove("hide");
-  const tick=async()=>{
-    try{
-      const r=await fetcher();
-      $("#rbody").innerHTML=matrixHtml(r.entries); $("#bar").innerHTML=r.bar;
-      if(r.running){gpoller=setTimeout(tick,3000);return}
-    }catch(e){
-      $("#bar").innerHTML=`<span class="err">${esc(e.message)}</span>`; gpoller=setTimeout(tick,6000);
-    }
-  };
-  tick();
-}
-function pollGroup(gid){
-  pollMatrix(async()=>{
-    const g=await api("/api/groups/"+encodeURIComponent(gid));
-    const entries=[]; let total=0, done=0;
-    for(const e of g.entries){
-      const run=e.folder?await runOf(e.folder):null;
-      if(e.state==="done"||e.state==="error")done++;
-      if(run&&run.state==="done")total+=run.total_inr||0;
-      entries.push({ikey:"i"+e.image_no,label:e.image_name,url:e.input_url,prompt:e.prompt,run,state:e.state,error:e.error});
-    }
-    const running=g.state==="running";
-    return {entries,running,bar:running
-      ?`<span class="tot">Working: ${done}/${g.entries.length} runs done... (they run one after another; you can switch tabs and it keeps running)</span>`
-      :`<span class="tot">All ${g.entries.length} runs done · total cost ${inr(total)} · every run is also saved in History</span>`};
-  });
-}
-function pollSelected(folders){
-  pollMatrix(async()=>{
-    const runs=await Promise.all(folders.map(runOf)); let total=0;
-    const entries=runs.filter(j=>j&&j.folder).map(j=>{ if(j.state==="done")total+=j.total_inr||0;
-      return {ikey:j.image_key||j.input_url,label:(j.input_url||"").split("/").pop(),url:j.input_url,prompt:(j.prompt||"").trim(),run:j,state:j.state==="done"?"done":"running"}});
-    const running=runs.some(j=>j.state==="running");
-    return {entries,running,bar:`<span class="tot">${running?"Working...":"Done"} · ${folders.length} run${folders.length===1?"":"s"} grouped by image · total cost ${inr(total)}</span>`};
-  });
-}
-function poll(folder){
-  clearTimeout(poller); clearTimeout(gpoller);
-  const tick=async()=>{
-    try{
-      const j=await api("/api/runs/"+encodeURIComponent(folder));
-      renderJob(j);
-      if(j.state==="running"){poller=setTimeout(tick,2000);return}
-    }catch(e){poller=setTimeout(tick,4000)}
-  };
-  tick();
-}
-function statusChip(st,err){
-  if(st==="done")return '<span class="chip">done</span>';
-  if(st==="running")return '<span class="chip run">working...</span>';
-  if(st==="error"||st==="skipped")return '<span class="chip bad">'+(st==="skipped"?"skipped":"failed")+'</span>';
-  return '<span class="chip">waiting</span>';
-}
-function jobHtml(j,compact){
-  const [w,h]=(j.size||"1024x1024").split("x").map(Number);
-  const f=encodeURIComponent(j.folder);
-  let html=compact?"":`<div class="top"><figure class="in"><img src="${esc(j.input_url)}" alt="Input"><figcaption><b>Original (input)</b></figcaption></figure>
-    <div class="ptxt"><b>Your prompt</b><pre>${esc(j.prompt||"")}</pre></div></div>`;
-  for(const b of j.branches){
-    const isText=b.kind==="text";
-    let head=isText
-      ?`<div class="bh"><span class="t">${esc(b.text_model)}</span><span class="chip">effort: ${esc(b.effort)}</span>${statusChip(b.status)}${b.text_cost_inr!=null?`<span class="chip">analysis ${inr(b.text_cost_inr)}</span>`:""}</div>`
-      :`<div class="bh"><span class="t">Direct</span><span class="chip">your prompt, no text model</span>${statusChip(b.status)}</div>`;
-    let box="";
-    if(isText&&b.status==="running"&&!b.final_prompt) box+='<div class="box"><div class="hint" style="padding:6px 0"><span class="spin" style="display:inline-block;vertical-align:middle;margin-right:8px;width:16px;height:16px"></span>The text model is analysing the photo...</div></div>';
-    if(b.analysis) box+=`<div class="box"><details open><summary>Analysis by ${esc(b.text_model)} (${esc(b.effort)})</summary><pre>${esc(b.analysis)}</pre></details></div>`;
-    if(b.final_prompt) box+=`<div class="box prompt"><details ${isText?"open":""}><summary>${isText?"Prompt it wrote for the image model":"Prompt sent to the image model"}</summary><pre>${esc(b.final_prompt)}</pre></details></div>`;
-    if(b.error) box+=`<div class="err" style="padding:4px 0">${esc(b.error)}</div>`;
-    let cards="";
-    for(const it of b.items){
-      if(it.status==="done"&&it.url) cards+=`<figure><img src="${esc(it.url)}" alt=""><figcaption><b>${esc(it.label)}</b>${inr(it.cost_inr)}</figcaption></figure>`;
-      else if(it.status==="error"||it.status==="skipped") cards+=`<figure><div class="ph err" style="aspect-ratio:${w}/${h}">${it.status==="skipped"?"Skipped":"Failed"}: ${esc(it.error)}</div><figcaption><b>${esc(it.label)}</b></figcaption></figure>`;
-      else cards+=`<figure><div class="ph" style="aspect-ratio:${w}/${h}"><div class="spin"></div>${it.status==="running"?"Generating...":"Waiting..."}</div><figcaption><b>${esc(it.label)}</b></figcaption></figure>`;
-    }
-    html+=`<div class="branch">${head}${box}<div class="arrow">&#8595; image model(s)</div><div class="grid">${cards}</div></div>`;
-  }
-  return html;
-}
-function renderJob(j){
-  const f=encodeURIComponent(j.folder);
-  $("#rbody").innerHTML=jobHtml(j);
-  const running=j.state==="running";
-  $("#bar").innerHTML=running
-    ?`<span class="tot">Working: ${j.done}/${j.total} steps done... (you can switch tabs; it keeps running)</span>`
-    :`<span class="tot">Done · total cost ${inr(j.total_inr)}</span>
-      <a class="ghost" target="_blank" href="/outputs/${f}/comparison.html">Open comparison page</a>
-      <a class="ghost" href="/api/runs/${f}/zip">Download zip</a>
-      <button class="ghost" id="copy">Copy link</button>`;
-  const c=$("#copy"); if(c)c.onclick=async()=>{
-    const url=location.origin+`/outputs/${f}/comparison.html`;
-    try{await navigator.clipboard.writeText(url);c.textContent="Copied"}catch(e){prompt("Copy this link",url)}
-  };
-}
-
-/* ---------- review helpers (used by Batch review) ---------- */
-function rvRead(card){
-  const answers={}; card.querySelectorAll(".yn").forEach(y=>{const on=y.querySelector("button.on"); answers[y.dataset.k]=on?on.dataset.v:""});
-  return {answers,comment:card.querySelector("[data-comment]").value};
-}
-function rvMsg(card,text,good){const n=card.querySelector(".saved");n.style.color=good?"var(--ok)":"var(--err)";n.textContent=text}
-function rvLock(card,locked){
-  card.classList.toggle("locked",locked);
-  card.querySelector("[data-comment]").readOnly=locked;
-  card.querySelector('[data-act="save"]').style.display=locked?"none":"";
-  card.querySelector('[data-act="edit"]').style.display=locked?"":"none";
-  card.querySelector('[data-act="cancel"]').style.display="none";
-}
-function rvLock(card,locked){
-  card.classList.toggle("locked",locked);
-  card.querySelector("[data-comment]").readOnly=locked;
-  card.querySelector('[data-act="save"]').style.display=locked?"none":"";
-  card.querySelector('[data-act="edit"]').style.display=locked?"":"none";
-  card.querySelector('[data-act="cancel"]').style.display="none";
-}
-function rvApply(card,m){
-  card.querySelectorAll(".yn").forEach(y=>y.querySelectorAll("button").forEach(b=>b.classList.toggle("on",m[y.dataset.k]===b.dataset.v)));
-  card.querySelector("[data-comment]").value=m.comment||"";
-}
-/* ================= BATCH ================= */
-let bpoll=null;
+/* ---------- shared: the small status chip used by History ---------- */
 function bchip(st){
   const t={done:"done",running:"working...",queued:"waiting",error:"failed",interrupted:"interrupted",ready:"waiting for next step"}[st]||st;
   return `<span class="chip ${st==="running"?"run":(st==="error"||st==="interrupted")?"bad":""}">${t}</span>`;
 }
-function showBatch(folder){
-  clearTimeout(bpoll);
-  const tick=async()=>{
-    try{
-      const j=await api("/api/batch/"+encodeURIComponent(folder));
-      renderBatch(j);
-      if(j.state==="running"){bpoll=setTimeout(tick,2500);return}
-      loadBatches();
-    }catch(e){bpoll=setTimeout(tick,4000)}
-  };
-  tick();
-}
-function renderBatch(j){
-  if(j.flow==="scene")return renderScene(j);
-  $("#bdetail").classList.remove("hide");
-  const [w,h]=(j.size||"1088x1360").split("x").map(Number), f=encodeURIComponent(j.folder);
-  const failed=j.items.filter(i=>i.status==="error").length;
-  let html=`<div class="bar"><span class="tot">${esc(j.name||j.folder)} · ${esc(j.folder)}</span>${bchip(j.state)}
-     <span class="chip">${j.done}/${j.total} images</span><span class="chip">cost ${inr(j.total_inr)}</span>
-     ${j.state!=="running"&&failed?`<button class="ghost" id="bretry">Retry ${failed} failed</button>`:""}
-     <button class="ghost" id="bclose">Close</button></div>
-     <details class="box prompt"><summary>Prompt used</summary><pre>${esc(j.prompt)}</pre></details>
-     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">`;
-  for(const it of j.items){
-    let out;
-    if(it.status==="done"&&it.url)out=`<img src="${esc(it.url)}" alt="">`;
-    else if(it.status==="error")out=`<div class="ph err" style="aspect-ratio:${w}/${h}">Failed: ${esc(it.error)}</div>`;
-    else out=`<div class="ph" style="aspect-ratio:${w}/${h}"><div class="spin"></div>${it.status==="running"?"Generating...":"Waiting..."}</div>`;
-    html+=`<figure><div style="display:grid;grid-template-columns:1fr 1fr"><img src="${esc(it.input_url)}" alt="" style="aspect-ratio:${w}/${h};object-fit:cover">${out}</div><figcaption><b>${esc(it.orig_name)}</b>${it.status==="done"?inr(it.cost_inr):""}</figcaption></figure>`;
-  }
-  html+="</div>";
-  $("#bdetail").innerHTML=html;
-  const r=$("#bretry"); if(r)r.onclick=async()=>{try{await api(`/api/batch/${f}/retry`,{method:"POST"});showBatch(j.folder)}catch(e){alert(e.message)}};
-  $("#bclose").onclick=()=>{clearTimeout(bpoll);$("#bdetail").classList.add("hide")};
-}
-async function loadBatches(){
-  try{
-    const {batches}=await api("/api/batch");
-    $("#blist").innerHTML=batches.length?batches.map(b=>`<div class="card run"><div class="folder">${esc(b.folder)} · ${esc(b.created)}</div>
-      <h3 class="pr">${b.flow==="scene"&&b.name==="Scene flow"?"":esc(b.name||"")}${b.flow==="scene"?` <span>${b.name==="Scene flow"?"":"· "}Scene flow${(b.categories||[]).length?` · ${b.categories.map(esc).join(", ").replace(/ &gt; /g," > ")}`:""}</span>`:""}</h3><div class="m">${bchip(b.state)} ${b.done}/${b.total} images${b.failed?` · <span class="err">${b.failed} failed</span>`:""} · cost <b>${inr(b.total_inr)}</b> ${b.prompt?` · Prompt: ${esc(b.prompt.slice(0,120))}${b.prompt.length>120?"...":""}`:""}</div>
-      <div class="links"><button class="ghost" data-open="${esc(b.folder)}">Open</button><a class="ghost" href="#" data-rev="${esc(b.folder)}">Review these</a></div></div>`).join(""):'<div class="card hint">No batches yet.</div>';
-  }catch(e){$("#blist").innerHTML=`<div class="card err">${esc(e.message)}</div>`}
-}
-$("#blist").addEventListener("click",e=>{
-  const o=e.target.closest("[data-open]"); if(o){showBatch(o.dataset.open);$("#bdetail").scrollIntoView({behavior:"smooth"});return}
-  const r=e.target.closest("[data-rev]"); if(r){e.preventDefault();$('nav button[data-tab="brev"]').click();$("#brbatch").value=r.dataset.rev;loadBrev()}
-});
-
-/* ================= BATCH REVIEW ================= */
-let BR={fields:[],items:[]};
-$("#brbatch").onchange=()=>loadBrev(); $("#brstatus").onchange=()=>loadBrev();
-function brLinks(){
-  const b=$("#brbatch").value, q=[];
-  if(b)q.push("batch="+encodeURIComponent(b));
-  if($("#bronly").checked)q.push("reviewed_only=1");
-  $("#brx1").href="/batch_review.xlsx"+(q.length?"?"+q.join("&"):"");
-  $("#brx2").href="/batch_review.xlsx?"+q.concat("pictures=0").join("&");
-}
-$("#bronly").onchange=brLinks;
-function brCard(it,i){
-  const f=BR.fields, m=it.review||{}, saved=it.reviewed;
-  return `<div class="card rv ${saved?"locked":""}" data-i="${i}">
-    <figure><img src="${esc(it.input_url)}" alt="input" loading="lazy"><figcaption>Input · ${esc(it.orig_name)}</figcaption></figure>
-    <figure><img src="${esc(it.url)}" alt="output" loading="lazy"><figcaption>Output · ${it.flow==="scene"?`image run #${it.image_run}`:"sunburst · low"}</figcaption></figure>
-    <div class="info">
-      <h3>${esc(it.folder)}<span class="tag ${saved?"ok":"todo"}">${saved?"✓ Reviewed":"Not reviewed"}</span></h3>
-      <div class="sm">${esc(it.time)}${saved&&m.updated?` · saved ${esc(m.updated)}`:""}</div>
-      <div class="sm"><b>Cost of this image: ${inr(it.total_cost)}</b>${it.flow==="scene"?` (identify ${inr(it.identify_cost)} · scene run #${it.scene_run} ${inr(it.scene_cost)} · image run #${it.image_run} ${inr(it.cost_inr)})`:""}</div>
-      ${it.flow==="scene"?`<div class="sm"><b>${esc(it.category)} &gt; ${esc(it.subcategory)}</b> · identify: ${esc(it.identify_model)} (${esc(it.identify_effort)}) · scene run #${it.scene_run}: ${esc(it.scene_model)} (${esc(it.scene_effort)}) · earlier scenes seen: ${it.previous_count}</div>
-        <details><summary>Scene description</summary><pre>${esc(it.scene_description)}</pre></details>
-        <details><summary>Prompt B (yours)</summary><pre>${esc(it.prompt_b||"(none)")}</pre></details>`:""}
-      <details><summary>${it.flow==="scene"?"Prompt C given to the image model":"Prompt"}</summary><pre>${esc(it.prompt)}</pre></details>
-      <div class="qs">${f.map(x=>`<div class="qrow"><span>${esc(x.label)}</span><span class="yn" data-k="${x.key}">
-        <button class="y ${m[x.key]==="yes"?"on":""}" data-v="yes">Yes</button><button class="n ${m[x.key]==="no"?"on":""}" data-v="no">No</button></span></div>`).join("")}</div>
-      <textarea placeholder="Any other feedback (optional)" data-comment ${saved?"readonly":""}>${esc(m.comment||"")}</textarea>
-      <div class="rvact">
-        <button class="primary" data-act="save" ${saved?'style="display:none"':""}>Save review</button>
-        <button class="ghost" data-act="cancel" style="display:none">Cancel</button>
-        <button class="ghost" data-act="edit" ${saved?"":'style="display:none"'}>Edit review</button>
-        <span class="saved"></span>
-      </div></div></div>`;
-}
-async function loadBrev(){
-  const box=$("#brlist"); brLinks();
-  try{
-    const b=$("#brbatch").value, st=$("#brstatus").value;
-    const j=await api("/api/batchreview/items?"+[b&&"batch="+encodeURIComponent(b),st&&"status="+st].filter(Boolean).join("&"));
-    BR=j; const sel=$("#brbatch"), cur=sel.value;
-    sel.innerHTML='<option value="">All batches</option>'+j.batches.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
-    sel.value=cur; brLinks();
-    $("#brprog").textContent=`${j.reviewed_count} of ${j.total} images reviewed`;
-    box.innerHTML=j.items.length?j.items.map(brCard).join(""):'<div class="card hint">Nothing to show here.</div>';
-  }catch(e){box.innerHTML=`<div class="card err">${esc(e.message)}</div>`}
-}
-$("#brlist").addEventListener("click",async e=>{
-  const card=e.target.closest(".rv"); if(!card)return;
-  const it=BR.items[+card.dataset.i];
-  const yb=e.target.closest(".yn button");
-  if(yb){ if(card.classList.contains("locked"))return;
-    const on=yb.classList.contains("on"); yb.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
-    if(!on)yb.classList.add("on"); rvMsg(card,"Not saved yet: press Save review",false); return; }
-  const act=e.target.closest("[data-act]"); if(!act)return;
-  if(act.dataset.act==="edit"){ rvLock(card,false);
-    card.querySelector('[data-act="cancel"]').style.display=""; card.querySelector('[data-act="save"]').textContent="Save changes";
-    rvMsg(card,"Editing: press Save changes when done",false); }
-  else if(act.dataset.act==="cancel"){ rvApply(card,it.review||{}); rvLock(card,true); card.querySelector('[data-act="save"]').textContent="Save review"; rvMsg(card,"",true); }
-  else if(act.dataset.act==="save"){
-    act.disabled=true; rvMsg(card,"Saving...",true);
-    try{
-      const r=await api("/api/batchreview",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({folder:it.folder,file:it.file,...rvRead(card)})});
-      it.review=r.saved; it.reviewed=true;
-      act.textContent="Save review"; rvLock(card,false); rvLock(card,true);
-      const tag=card.querySelector(".tag"); tag.className="tag ok"; tag.textContent="✓ Reviewed";
-      card.querySelector(".sm").textContent=card.querySelector(".sm").textContent.replace(/ · saved .*$/,"")+" · saved "+r.saved.updated;
-      rvMsg(card,"Saved ✓",true);
-      const j=await api("/api/batchreview/items"); $("#brprog").textContent=`${j.reviewed_count} of ${j.total} images reviewed`;
-    }catch(err){rvMsg(card,"Not saved: "+err.message,false)}
-    finally{act.disabled=false}
-  }
-});
-
-
-/* ================= SCENE FLOW (step by step) ================= */
-let SOPT=null, sfiles=[], SC={folder:null,job:null}, scTimer=null;
-const SCENE_LABELS={concept_name:"Concept",setting_environment:"Setting",surface_and_background:"Surface and background",product_presentation:"Product presentation",composition:"Composition",camera_angle_and_framing:"Camera",lighting:"Lighting",colour_palette:"Colour palette",props:"Props",mood_and_style:"Mood and style",keep_identical:"Keep identical",avoid:"Avoid",difference_from_previous:"Difference from previous scenes"};
-function ccUpdate(){["s1a1","s2a2","s3b"].forEach(t=>{const e=$("#cc_"+t);if(e)e.textContent=$("#"+t).value.length.toLocaleString("en-IN")})}
-["s1a1","s2a2","s3b"].forEach(t=>$("#"+t).addEventListener("input",ccUpdate));
-$$("input[name=sview]").forEach(r=>r.onchange=()=>$("#bscene").classList.toggle("allmode",$("input[name=sview]:checked").value==="all"));
-function fillModel(sel){
-  $(sel).innerHTML=SOPT.text_models.map(t=>`<option value="${esc(t.id)}" ${t.available?"":"disabled"}>${esc(t.id)}${t.available?"":" (needs "+esc(t.needs)+")"}</option>`).join("");
-  const first=SOPT.text_models.find(t=>t.available); if(first)$(sel).value=first.id;
-}
-function fillEff(modelSel,effSel,def){
-  const t=SOPT.text_models.find(x=>x.id===$(modelSel).value); if(!t)return;
-  const prev=$(effSel).value;
-  $(effSel).innerHTML=t.efforts.map(x=>`<option value="${x}">${x}</option>`).join("");
-  $(effSel).value=t.efforts.includes(prev)?prev:(t.efforts.includes(def)?def:t.efforts[0]);
-}
-async function sinit(){
-  SOPT=await api("/api/scene/options");
-  fillModel("#s1model"); fillModel("#s2model"); fillEff("#s1model","#s1eff","low"); fillEff("#s2model","#s2eff","medium");
-  $("#s3size").innerHTML=SOPT.sizes.map(x=>`<option value="${x.id}" ${x.id==="1088x1360"?"selected":""}>${esc(x.label)}</option>`).join("");
-  $("#s1a1").value=SOPT.prompt_a1; $("#s2a2").value=SOPT.prompt_a2; ccUpdate();
-  $("#s1reset").onclick=()=>{$("#s1a1").value=SOPT.prompt_a1;ccUpdate()}; $("#s2reset").onclick=()=>{$("#s2a2").value=SOPT.prompt_a2;ccUpdate()};
-  $("#s1model").onchange=()=>{fillEff("#s1model","#s1eff","low");scRefresh()}; $("#s2model").onchange=()=>{fillEff("#s2model","#s2eff","medium");scRefresh()};
-  ["#s1eff","#s2eff","#s3size"].forEach(i=>$(i).onchange=scRefresh);
-  ["#s1a1","#s2a2"].forEach(i=>$(i).addEventListener("input",scRefresh));
-  $("#s3b").addEventListener("input",()=>{scRefresh();clearTimeout(scTimer);scTimer=setTimeout(scPreview,350)});
-  $("#sffile").onchange=e=>{addSFiles(e.target.files);e.target.value=""};
-  const d=$("#sfdrop");
-  ["dragover","dragenter"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add("over")}));
-  ["dragleave","drop"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove("over")}));
-  d.addEventListener("drop",e=>addSFiles(e.dataTransfer.files));
-  scRefresh();
-}
-function addSFiles(fl){
-  for(const f of fl){ if(!/^image\/(png|jpeg|webp)$/.test(f.type))continue;
-    if(!sfiles.some(x=>x.name===f.name&&x.size===f.size))sfiles.push(f); }
-  $("#sfthumbs").innerHTML=sfiles.map((f,i)=>`<figure style="position:relative"><img style="cursor:default;aspect-ratio:1/1;object-fit:cover" src="${URL.createObjectURL(f)}" alt="" title="${esc(f.name)}"><button class="ghost" data-rm="${i}" style="position:absolute;top:2px;right:2px;padding:0 6px;font-size:12px;background:var(--card)">x</button></figure>`).join("");
-  scRefresh();
-}
-$("#sfthumbs").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;sfiles.splice(+b.dataset.rm,1);addSFiles([])});
-function scEst(step,n){
-  if(!SOPT||!n)return "";
-  const f=SOPT.usd_to_inr/1e6;
-  if(step===3){const [w,h]=$("#s3size").value.split("x").map(Number);return `${n} image${n===1?"":"s"} · rough estimate ≈ ${inr(n*SOPT.est_image_inr_1024*w*h/1048576)}`}
-  const t=SOPT.text_models.find(x=>x.id===$(step===1?"#s1model":"#s2model").value); if(!t)return "";
-  const e=$(step===1?"#s1eff":"#s2eff").value, k=step===1?"classify":"scene";
-  return `${n} call${n===1?"":"s"} · rough estimate ≈ ${inr(n*(SOPT.est_in[k]*t.rate_in+(SOPT.est_out[e]||0)*t.rate_out)*f)}`;
-}
-function scRefresh(){
-  if(!SOPT)return;
-  const j=SC.job, running=!!j&&j.state==="running", steps=j?j.items.map(i=>i.scene.step||0):[];
-  const n=j?j.items.length:sfiles.length;
-  const ok1=SOPT.text_models.find(x=>x.id===$("#s1model").value), ok2=SOPT.text_models.find(x=>x.id===$("#s2model").value);
-  const c1=steps.length||sfiles.length, c2=steps.filter(x=>x>=1).length, c3=steps.filter(x=>x>=2).length;
-  $("#s1run").disabled=running||!c1||!(ok1&&ok1.available)||!$("#s1a1").value.trim();
-  $("#s2run").disabled=running||!c2||!(ok2&&ok2.available)||!$("#s2a2").value.trim();
-  $("#s3run").disabled=running||!c3;
-  $("#scAll").disabled=running||!c1||!(ok1&&ok1.available)||!(ok2&&ok2.available);
-  $("#s1est").textContent=scEst(1,c1); $("#s2est").textContent=scEst(2,c2); $("#s3est").textContent=scEst(3,c3);
-  $("#sfsel").textContent=sfiles.length?`${sfiles.length} photo${sfiles.length===1?"":"s"} = ${sfiles.length} separate product${sfiles.length===1?"":"s"} (limit ${SOPT.max_photos})`:"No photos yet.";
-  $("#scUpload").classList.toggle("hide",!!j); $("#scHasRun").classList.toggle("hide",!j);
-  if(j){$("#scHasRun").innerHTML=`Run <b>${esc(j.folder)}</b> with <b>${j.items.length}</b> product${j.items.length===1?"":"s"}. Running step 2 or step 3 again adds a new run and keeps the earlier ones (each with its own cost). Running step 1 again files the product afresh. Press <b>Start a new run</b> to use new photos.`;
-    $("#scLabel").textContent=`${j.name} · ${j.folder}`; $("#scCost").textContent="cost "+inr(j.total_inr); $("#scCost").classList.remove("hide");}
-  else{$("#scLabel").textContent="New run"; $("#scCost").classList.add("hide")}
-}
-function scMsg(step,t){$("#s"+step+"msg").textContent=t||""}
-async function ensureRun(){
-  if(SC.folder)return SC.folder;
-  const fd=new FormData(); sfiles.forEach(f=>fd.append("images",f)); fd.append("name",$("#sfname").value.trim());
-  const {folder}=await api("/api/scene/create",{method:"POST",body:fd});
-  SC.folder=folder; sfiles=[]; addSFiles([]); return folder;
-}
-function stepForm(step){
-  const fd=new FormData();
-  if(step===1){fd.append("prompt_a1",$("#s1a1").value);fd.append("text_model",$("#s1model").value);fd.append("effort",$("#s1eff").value)}
-  if(step===2){fd.append("prompt_a2",$("#s2a2").value);fd.append("text_model",$("#s2model").value);fd.append("effort",$("#s2eff").value)}
-  if(step===3){fd.append("prompt_b",$("#s3b").value);fd.append("size",$("#s3size").value)}
-  return fd;
-}
-function watch(folder){
-  return new Promise(res=>{
-    clearTimeout(bpoll);
-    const tick=async()=>{
-      try{const j=await api("/api/batch/"+encodeURIComponent(folder)); applyJob(j);
-        if(j.state==="running"){bpoll=setTimeout(tick,2000);return}
-        res(j);
-      }catch(e){bpoll=setTimeout(tick,3000)}
-    };
-    tick();
-  });
-}
-async function runStep(step,idx){
-  scMsg(1,""); scMsg(2,""); scMsg(3,"");
-  const folder=await ensureRun(), fd=stepForm(step);
-  if(idx!=null)fd.append("indexes",String(idx));
-  await api(`/api/scene/${folder}/step${step}`,{method:"POST",body:fd});
-  return watch(folder);
-}
-[1,2,3].forEach(st=>$("#s"+st+"run").onclick=async()=>{
-  try{$("#s"+st+"run").disabled=true; await runStep(st)}catch(e){scMsg(st,e.message)} scRefresh();
-});
-$("#scAll").onclick=async()=>{
-  try{ for(const st of [1,2,3]){ $("#scAll").disabled=true; const j=await runStep(st); if(j.items.some(i=>i.scene.error)){scMsg(st,"Stopped: a product failed in step "+st+". See the results below.");break} } }
-  catch(e){scMsg(1,e.message)}
-  scRefresh();
-};
-$("#scNew").onclick=()=>{clearTimeout(bpoll);SC={folder:null,job:null};sfiles=[];addSFiles([]);["#scResults","#res1","#res2","#res3"].forEach(x=>{$(x).innerHTML="";if(x!=="#scResults")$(x).classList.add("hide")});$("#s3prev").innerHTML="Run step 2 first. The scene plus your Prompt B will show here.";scRefresh()};
-async function scPreview(){
-  if(!SC.folder||!SC.job||!SC.job.items.some(i=>i.scene.scene_description))return;
-  try{
-    const {items}=await api(`/api/scene/${SC.folder}/promptc?prompt_b=`+encodeURIComponent($("#s3b").value));
-    $("#s3prev").innerHTML=items.length?items.map((x,n)=>`<details class="box" ${n===0?"open":""}><summary>Product ${x.index+1} · ${esc(x.name)}</summary><pre>${esc(x.prompt_c)}</pre></details>`).join(""):"No scene yet.";
-  }catch(e){}
-}
-function applyJob(j){
-  SC.folder=j.folder; SC.job=j;
-  $("#bdetail").classList.add("hide");
-  renderSceneResults(j); scRefresh(); scPreview();
-}
-function renderScene(j){applyJob(j)}
-function renderSceneResults(j){renderAllCards(j);renderStepResults(j)}
-function renderStepResults(j){
-  const running=j.state==="running", [w,h]=(j.size||"1088x1360").split("x").map(Number), F=encodeURIComponent(j.folder);
-  const rr=(k,n,label)=>`<button class="ghost" data-rerun="${k}:${n}" ${running?"disabled":""} style="padding:2px 10px;font-size:12.5px">${label}</button>`;
-  const th=(it,c="")=>`<figure class="${c}"><img src="${esc(it.input_url)}" alt=""></figure>`;
-  const spin=t=>`<div class="hint"><span class="spin" style="display:inline-block;vertical-align:middle;width:16px;height:16px;border-width:2px"></span> ${t}...</div>`;
-  const hdr=(n,it)=>`<div class="nm">Product ${n+1} · ${esc(it.orig_name)}</div>`;
-  const cost=c=>c?` <span class="chip">cost ${inr(c)}</span>`:"";
-  const r1=[],r2=[],r3=[];
-  j.items.forEach((it,n)=>{
-    const s=it.scene||{}, st=s.step||0, run=s.running||0, runs2=s.runs2||[], runs3=s.runs3||[], sel=s.sel2;
-    const failed=k=>s.error&&s.error_step===k?`<div class="err">Failed: ${esc(s.error)}</div>`:"";
-    /* ---- step 1 ---- */
-    r1.push(`<div class="pr1">${th(it)}<div class="body">${hdr(n,it)}`+(st>=1||s.category?
-      `<div><b style="font-size:16px">${esc(s.category)} &gt; ${esc(s.subcategory)}</b>
-        <span class="chip ${s.new_category?"run":""}">${s.new_category?"new category":"existing category"}</span>
-        <span class="chip ${s.new_subcategory?"run":""}">${s.new_subcategory?"new subcategory":"existing subcategory"}</span>${s.edited?' <span class="chip">edited by you</span>':""}${cost(s.classify_cost_inr)}</div>
-       <div style="margin:3px 0"><b>${s.existing_scenes||0}</b> existing scene description${(s.existing_scenes||0)===1?"":"s"} for this subcategory</div>
-       <div class="hint">${esc(s.product_description||"")}</div>${s.classify_reason?`<div class="hint">Why: ${esc(s.classify_reason)}</div>`:""}
-       <div class="hint">${esc((s.s1_cfg||{}).text_model||"")} · ${esc((s.s1_cfg||{}).effort||"")}</div>
-       <details style="margin-top:6px"><summary class="hint">Change category / subcategory</summary>
-        <div class="rvbar" style="margin-top:6px" data-catbox="${n}"><input type="text" value="${esc(s.category)}" data-c="cat" style="width:170px"><input type="text" value="${esc(s.subcategory)}" data-c="sub" style="width:170px">
-         <button class="ghost" data-catapply="${n}" ${running?"disabled":""}>Apply</button><span class="hint">The selected scene is dropped; earlier runs stay in the history.</span></div></details>
-       <div class="rvact">${rr(1,n,"Re-run step 1 for this product")}</div>`
-      :(run===1?spin("Identifying"):failed(1))+`<div class="rvact">${rr(1,n,"Run step 1 for this product")}</div>`)+`</div></div>`);
-    /* ---- step 2: every scene run ---- */
-    const sceneRuns=runs2.slice().reverse().map((r,idx)=>{
-      const head=`<b>Scene run #${r.n}</b>`, meta=`<div class="hint">${esc(r.text_model||"")} · ${esc(r.effort||"")}${r.created?` · ${esc(r.created)}`:""}</div>`;
-      if(r.error)return `<div class="iter">${head} <span class="chip bad">failed</span>${cost(r.cost_inr)}${meta}<div class="err">${esc(r.error)}</div></div>`;
-      const isSel=r.n===sel, imgs=runs3.filter(x=>x.scene_n===r.n).length;
-      return `<div class="iter ${isSel?"sel":""}">${head} ${isSel?'<span class="chip run">used for step 3</span>':""}${imgs?` <span class="chip">${imgs} image${imgs===1?"":"s"}</span>`:""}${cost(r.cost_inr)}
-        ${meta}<div class="hint">compared with <b>${r.previous_count||0}</b> earlier scene${(r.previous_count||0)===1?"":"s"}${r.category?` · ${esc(r.category)} &gt; ${esc(r.subcategory)}`:""}</div>
-        <details ${idx===0?"open":""}><summary class="hint">Scene</summary>
-         ${(r.previous||[]).length?`<details style="margin:4px 0"><summary class="hint">Earlier scenes it compared with</summary>${r.previous.map((p,k)=>`<div class="hint" style="margin:2px 0">${k+1}. ${esc(p.summary||p.concept)}</div>`).join("")}</details>`:""}
-         <div style="margin-top:6px">${Object.entries(SCENE_LABELS).filter(([k])=>r.scene&&r.scene[k]).map(([k,l])=>`<div class="f"><b>${l}:</b> ${esc(r.scene[k])}</div>`).join("")}</div></details>
-        ${r.prompt_a2?`<details><summary class="hint">Prompt A2 used (${r.prompt_a2.length.toLocaleString("en-IN")} characters)</summary><pre>${esc(r.prompt_a2)}</pre></details>`:""}
-        <div class="rvact">${isSel?"":`<button class="ghost" data-use="${n}:${r.n}" ${running?"disabled":""}>Use for step 3</button>`}<button class="ghost" data-mk="${n}:${r.n}" ${running?"disabled":""}>Make an image from this scene</button></div></div>`;
-    }).join("");
-    r2.push(`<div class="pr1">${th(it)}<div class="body">${hdr(n,it)}`
-      +(run===2?spin(`Writing scene run #${runs2.length+1}`):failed(2))+sceneRuns
-      +(st>=1?`<div class="rvact">${rr(2,n,runs2.length?"Run step 2 again (adds a new scene run)":"Run step 2 for this product")}</div>`
-             :(runs2.length?'<div class="hint">Run step 1 again to file this product, then step 2.</div>':'<div class="hint">Run step 1 first.</div>'))+`</div></div>`);
-    /* ---- step 3: every image run ---- */
-    const imgRuns=runs3.slice().reverse().map(r=>`<div class="iter img"><figure><img src="/outputs/${F}/${encodeURIComponent(r.file)}" alt=""></figure>
-      <div class="ib"><b>Image run #${r.n}</b> <span class="chip">from scene run #${r.scene_n}</span>${cost(r.cost_inr)}
-       <div class="hint">${esc(r.size||"")}${r.created?` · ${esc(r.created)}`:""}</div>
-       ${r.prompt_c?`<details><summary class="hint">Prompt C sent to the image model</summary><pre>${esc(r.prompt_c)}</pre></details>`:""}</div></div>`).join("");
-    r3.push(`<div class="pr1">${th(it)}<div class="body">${hdr(n,it)}`
-      +(run===3?`<div class="ph" style="aspect-ratio:${w}/${h};width:120px;margin-bottom:8px"><div class="spin"></div>Generating image run #${runs3.length+1}...</div>`:failed(3))+imgRuns
-      +(st>=2?`<div class="rvact">${rr(3,n,runs3.length?`Make another image from scene run #${sel}`:"Run step 3 for this product")}</div>`
-             :(runs3.length?'<div class="hint">Run step 2 again, or choose a scene run in step 2, to make more images.</div>':'<div class="hint">Run step 2 first.</div>'))+`</div></div>`);
-  });
-  [[1,r1],[2,r2],[3,r3]].forEach(([k,arr])=>{const b=$("#res"+k); b.innerHTML=`<h3>Results</h3>`+arr.join(""); b.classList.remove("hide")});
-}
-function renderAllCards(j){
-  const [w,h]=(j.size||"1088x1360").split("x").map(Number), running=j.state==="running";
-  const html=j.items.map((it,n)=>{
-    const s=it.scene||{}, st=s.step||0, run=s.running||0;
-    const chip=(k,l)=>`<span class="chip ${run===k?"run":""} ${s.error&&s.error_step===k?"bad":""}">${l}${run===k?" …":st>=k?" ✓":""}</span>`;
-    const runs2=(s.runs2||[]).filter(r=>r.scene), runs3=s.runs3||[];
-    const rerun=(k,label,ok)=>ok?`<button class="ghost" data-rerun="${k}:${n}" ${running?"disabled":""} style="padding:2px 10px;font-size:12.5px">${label}</button>`:"";
-    const cost=(it.cost_inr||0)+(s.classify_cost_inr||0)+(s.scene_cost_inr||0);
-    return `<div class="card"><div class="bar" style="margin-bottom:8px"><span class="tot">Product ${n+1} · ${esc(it.orig_name)}</span>
-      ${chip(1,"1 Identify")} ${chip(2,"2 Scene")} ${chip(3,"3 Image")}${runs2.length>1||runs3.length>1?`<span class="chip">${runs2.length} scene runs · ${runs3.length} images</span>`:""}${cost?`<span class="chip">cost ${inr(cost)}</span>`:""}</div>
-      ${s.error?`<div class="err" style="margin-bottom:8px">Step ${s.error_step||""} failed: ${esc(s.error)}</div>`:""}
-      <div class="top" style="grid-template-columns:130px minmax(130px,290px) 1fr;gap:12px;margin:0">
-       <figure><img src="${esc(it.input_url)}" alt=""><figcaption>Input</figcaption></figure>
-       <div style="display:flex;flex-wrap:wrap;gap:8px">${runs3.slice().reverse().map(r=>`<figure style="width:130px"><img src="/outputs/${encodeURIComponent(j.folder)}/${encodeURIComponent(r.file)}" alt=""><figcaption>Image #${r.n} · scene #${r.scene_n}<br>${inr(r.cost_inr)}</figcaption></figure>`).join("")}${run===3||!runs3.length?`<div class="ph" style="aspect-ratio:${w}/${h};width:130px">${run===3?'<div class="spin"></div>Generating...':"No image yet"}</div>`:""}</div>
-       <div>
-        ${st>=1?`<div class="box"><details open><summary>Step 1 · Identify <span class="hint">(${esc((s.s1_cfg||{}).text_model||"")} · ${esc((s.s1_cfg||{}).effort||"")})</span></summary>
-          <div style="padding:4px 0"><b style="font-size:16px">${esc(s.category)} &gt; ${esc(s.subcategory)}</b>
-           <span class="chip ${s.new_category?"run":""}">${s.new_category?"new category":"existing category"}</span>
-           <span class="chip ${s.new_subcategory?"run":""}">${s.new_subcategory?"new subcategory":"existing subcategory"}</span>${s.edited?' <span class="chip">edited by you</span>':""}
-           <div style="margin:4px 0"><b>${s.existing_scenes||0}</b> existing scene description${(s.existing_scenes||0)===1?"":"s"} for this subcategory</div>
-           <div class="hint">${esc(s.product_description||"")}</div>${s.classify_reason?`<div class="hint">Why: ${esc(s.classify_reason)}</div>`:""}
-           <details style="margin-top:6px"><summary class="hint">Change category / subcategory</summary>
-            <div class="rvbar" style="margin-top:6px" data-catbox="${n}"><input type="text" value="${esc(s.category)}" data-c="cat" style="width:170px"><input type="text" value="${esc(s.subcategory)}" data-c="sub" style="width:170px">
-             <button class="ghost" data-catapply="${n}" ${running?"disabled":""}>Apply</button><span class="hint">Clears this product's scene and image.</span></div></details></div></details></div>`:""}
-        ${st>=2?`<div class="box"><details><summary>Step 2 · New scene <span class="hint">(${esc((s.s2_cfg||{}).text_model||"")} · ${esc((s.s2_cfg||{}).effort||"")}) · compared with ${s.previous_count||0} earlier scene${(s.previous_count||0)===1?"":"s"}</span></summary>
-          ${(s.previous||[]).length?`<details style="margin:4px 0"><summary class="hint">Earlier scenes it compared with</summary>${s.previous.map((p,k)=>`<div class="hint" style="margin:2px 0">${k+1}. ${esc(p.summary||p.concept)}</div>`).join("")}</details>`:'<div class="hint">No earlier scene for this subcategory: this is the first.</div>'}
-          <div style="padding:4px 0">${Object.entries(SCENE_LABELS).filter(([k])=>s.scene&&s.scene[k]).map(([k,l])=>`<div style="margin:0 0 6px"><b>${l}:</b> ${esc(s.scene[k])}</div>`).join("")}</div></details></div>`:""}
-        ${s.prompt_c?`<div class="box prompt"><details><summary>Step 3 · Prompt C sent to the image model</summary><pre>${esc(s.prompt_c)}</pre></details></div>`:""}
-        <div class="rvact">${rerun(1,"Re-run step 1 for this product",true)}${rerun(2,"Re-run step 2",st>=1)}${rerun(3,"Re-run step 3",st>=2)}</div>
-       </div></div></div>`;
-  }).join("");
-  $("#scResults").innerHTML=html;
-}
-$("#bscene").addEventListener("click",async e=>{
-  const us=e.target.closest("[data-use]"), mk=e.target.closest("[data-mk]");
-  if(us||mk){
-    const [n,k]=(us||mk).dataset[us?"use":"mk"].split(":").map(Number);
-    try{
-      await api(`/api/scene/${SC.folder}/select`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({index:n,n:k})});
-      if(mk){await runStep(3,n)} else applyJob(await api("/api/batch/"+encodeURIComponent(SC.folder)));
-    }catch(err){scMsg(3,err.message); alert(err.message)}
-    scRefresh(); return;
-  }
-  const rr=e.target.closest("[data-rerun]");
-  if(rr){const [k,n]=rr.dataset.rerun.split(":").map(Number); try{await runStep(k,n)}catch(err){scMsg(k,err.message)} scRefresh(); return}
-  const ap=e.target.closest("[data-catapply]");
-  if(ap){const box=ap.closest("[data-catbox]"), n=+ap.dataset.catapply;
-    try{await api(`/api/scene/${SC.folder}/category`,{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({index:n,category:box.querySelector('[data-c=cat]').value,subcategory:box.querySelector('[data-c=sub]').value})});
-      applyJob(await api("/api/batch/"+encodeURIComponent(SC.folder)));
-    }catch(err){alert(err.message)}}
-});
 
 /* ================= R1 ================= */
 let R1O=null, R1={folder:"",job:null}, r1files=[], r1timer=null, r1ready=false, R1X=new Set(), r1all=false;
@@ -1361,12 +498,12 @@ async function r1MakeImages(){
   }catch(e){$("#r1imgmsg").textContent=e.message; r1Refresh()}
 }
 
-/* ================= R2 / R3 (identify -> scenes -> image) ================= */
+/* ================= R2 (identify -> scenes -> image) ================= */
 const RS={};
 const rq=(kind,name)=>$("#tab-"+kind+" [data-r="+name+"]");
 const rIsR=t=>/^r\d$/.test(t||"");
 function rTpl(kind){
-  const K=kind.toUpperCase(), r3=kind==="r3", r4=kind==="r4";
+  const K=kind.toUpperCase();
   return `
  <div class="hero-lite"><span class="t" data-r="label">New ${K} run</span><span class="chip hide" data-r="cost"></span><button class="ghost" data-r="new">Start a new run</button></div>
 
@@ -1389,7 +526,7 @@ function rTpl(kind){
  </div>
 
  <div class="stepcard s2">
-  <div class="stephead"><span class="num">2</span><div><b>Step 2: ${r3?"Scenes from the library, or write new ones":"Write several scenes and pick one"}</b><div class="hint" style="margin:0">${r3?"Unused scenes already in the "+K+" library for the photo's category and subcategory are shown as tiles. Writing new scenes is optional: the AI first analyses all existing scenes, then writes different ones, and every new scene is saved to the library.":"The AI analyses the scenes already saved in the "+K+" library for this category and subcategory, then writes several different ones. The scene you pick is saved to the library."}</div></div></div>
+  <div class="stephead"><span class="num">2</span><div><b>Step 2: Write several scenes and pick one</b><div class="hint" style="margin:0">The AI analyses the scenes already saved in the ${K} library for this category and subcategory, then writes several different ones. The scene you pick is saved to the library.</div></div></div>
   <div class="form"><div>
     <div class="pair"><div><div class="sub" style="margin:0 0 3px">Text model</div><select data-r="m2"></select></div><div><div class="sub" style="margin:0 0 3px">Effort</div><select data-r="e2"></select></div></div>
     <p class="hint">How many scenes to write is part of the prompt (the default asks for 5).</p>
@@ -1398,14 +535,14 @@ function rTpl(kind){
     <textarea data-r="p2" style="min-height:220px"></textarea><div class="cc"><span data-r="cc2">0</span> characters</div>
     <p class="hint">The system adds the category, subcategory, description, the existing scenes and the reply format after this text.</p>
    </div></div>
-  <div class="runrow"><button class="primary" data-r="go2" disabled>${r3?"Write new scenes":"Run step 2"}</button><span class="est" data-r="est2"></span><span class="msg" data-r="msg2"></span></div>
+  <div class="runrow"><button class="primary" data-r="go2" disabled>Run step 2</button><span class="est" data-r="est2"></span><span class="msg" data-r="msg2"></span></div>
   <div data-r="res2" class="hide" style="margin-top:14px"></div>
  </div>
 
  <div class="stepcard s3">
-  <div class="stephead"><span class="num">3</span><div><b>${r4?"Step 3: The chosen scene: make the image":"Step 3: Your prompt + the chosen scene: make the image"}</b><div class="hint" style="margin:0">${r4?"There is no prompt box here: the final prompt is the chosen scene alone. It goes with the photo to the image model you choose below.":"Final prompt = your prompt, then the chosen scene. It goes with the photo to gpt-image-2.5-sunburst, low."}</div></div></div>
+  <div class="stephead"><span class="num">3</span><div><b>Step 3: Your prompt + the chosen scene: make the image</b><div class="hint" style="margin:0">Final prompt = your prompt, then the chosen scene. It goes with the photo to the image model you choose below.</div></div></div>
   <div class="form"><div>
-    <div class="${r4?"hide":""}"><h2>Your prompt <button class="ghost" data-r="reset3" style="float:right;padding:2px 10px;font-size:12.5px">Reset to default</button></h2>
+    <div><h2>Your prompt <button class="ghost" data-r="reset3" style="float:right;padding:2px 10px;font-size:12.5px">Reset to default</button></h2>
     <textarea data-r="p3" style="min-height:240px"></textarea><div class="cc"><span data-r="cc3">0</span> characters</div></div>
    <div><div class="sub" style="margin:0 0 3px">Image model</div><select data-r="im"></select></div></div><div>
     <div class="sub" style="margin:0 0 3px">Size</div><select data-r="sz"></select>
@@ -1415,7 +552,7 @@ function rTpl(kind){
   <div data-r="res3" class="hide" style="margin-top:14px"></div>
  </div>
 
- <details class="card" data-r="libbox" style="margin-top:6px"><summary style="cursor:pointer"><b>${K} scene library</b> <span class="hint">(its own library, separate from the others)</span></summary><div data-r="lib" style="margin-top:10px"></div></details>`;
+ <details class="card" data-r="libbox" style="margin-top:6px"><summary style="cursor:pointer"><b>${K} scene library</b> <span class="hint">(R2 has its own library)</span></summary><div data-r="lib" style="margin-top:10px"></div></details>`;
 }
 const rBusy=kind=>{const j=RS[kind].job;return !!(j&&j.items.some(i=>i.running))};
 function rModels(kind,sel){
@@ -1437,7 +574,7 @@ async function rInit(kind){
   const O=S.O, R=n=>rq(kind,n);
   rModels(kind,"m1"); rModels(kind,"m2"); rEffs(kind,"m1","e1","low"); rEffs(kind,"m2","e2","xhigh");
   R("sz").innerHTML=O.sizes.map(x=>`<option value="${x.id}" ${x.id==="1088x1360"?"selected":""}>${esc(x.label)}</option>`).join("");
-  R("p1").value=O.prompt_id; R("p2").value=O.prompt_scene; R("p3").value=kind==="r4"?"":O.prompt_b; rCC(kind);
+  R("p1").value=O.prompt_id; R("p2").value=O.prompt_scene; R("p3").value=O.prompt_b; rCC(kind);
   R("im").innerHTML=O.image_choices.map(c=>`<option value="${c.id}" ${c.id==="sunburst-low"?"selected":""}>${esc(c.label)}</option>`).join(""); R("im").addEventListener("input",()=>rRefresh(kind));
   R("reset1").onclick=()=>{R("p1").value=O.prompt_id;rCC(kind)}; R("reset2").onclick=()=>{R("p2").value=O.prompt_scene;rCC(kind)}; R("reset3").onclick=()=>{R("p3").value=O.prompt_b;rCC(kind);rPreview(kind)};
   R("m1").onchange=()=>{rEffs(kind,"m1","e1","low");rRefresh(kind)}; R("m2").onchange=()=>{rEffs(kind,"m2","e2","xhigh");rRefresh(kind)};
@@ -1530,7 +667,6 @@ const rTile=(kind,it,i,key,label,text,sel)=>{
 };
 function rChosen(kind,it){
   return (it.sels||[]).map((x,k)=>{
-    if(kind==="r3")return {label:"Library scene "+(k+1),text:(it.sel_texts||{})[x.lib_id]||""};
     const r=it.scene_runs.find(y=>y.n===x.run); return {label:`Scene ${x.tile+1} of run ${x.run}`,text:r?(r.tiles[x.tile]||""):""};
   });
 }
@@ -1567,20 +703,11 @@ function rRender(kind){
     const runs=it.scene_runs.slice().reverse().map(r=>{
       const own=`<div class="hint" style="margin:0 0 2px">Run ${r.n} · model ${esc(r.text_model)} · effort ${esc(r.effort)} · cost <b>${inr(r.cost_inr)}</b> · analysed ${r.existing_count} existing scene${r.existing_count===1?"":"s"} · wrote ${r.tiles.length} · ${esc(r.created)}</div>`;
       if(r.error)return `<div class="iter">${own}<div class="err">${esc(r.error)}</div></div>`;
-      if(kind==="r3")return `<div class="iter">${own}<div class="hint" style="margin:0">These scenes were saved to the ${K} library (they appear in the tiles above while unused).</div></div>`;
       return `<div class="r1run">${own}<div class="tiles">${r.tiles.map((t,k)=>rTile(kind,it,i,`${i}:${r.n}:${k}`,"Scene "+(k+1),t,rIsSel(kind,it,r.n,k))).join("")}</div></div>`;
     }).join("");
-    let lib="";
-    if(kind==="r3"){
-      const un=it.lib_unused||[];
-      lib=`<div style="margin:6px 0 2px"><b>Unused scenes in the library (${un.length})</b> <span class="hint">· ${it.lib_total||0} scene${(it.lib_total||0)===1?"":"s"} in total for ${esc(c.category)} &rsaquo; ${esc(c.subcategory)}</span></div>`
-        +(un.length?`<div class="tiles">${un.map((s,k)=>rTile(kind,it,i,`${i}:L:${s.id}`,"Scene "+(k+1)+(s.run_n?" · written in run "+s.run_n:" · from the library"),s.text,rIsSel(kind,it,0,0,s.id))).join("")}</div>`
-          :`<div class="hint" style="margin:4px 0 8px">${(it.lib_total||0)?"All scenes for this subcategory are already used.":"No scenes for this subcategory yet."} Press "Write new scenes".</div>`);
-    }else{
-      lib=`<div class="hint" style="margin:4px 0 8px">${it.lib_total||0} saved scene${(it.lib_total||0)===1?"":"s"} in the ${K} library for this subcategory will be analysed before the new ones are written.</div>`;
-    }
-    return `<div class="r1photo">${rHead(it,i,tag+(it.running==="scenes"?'<span class="chip run">writing scenes...</span>':"")+`<button class="ghost" data-act="sc:${i}" ${busy?"disabled":""}>${kind==="r3"?"Write new scenes":"Run again"}</button>`+((it.sels||[]).length?`<span class="chip" style="border-color:var(--accent);color:var(--accent)">${it.sels.length} chosen</span><button class="ghost" data-act="clr:${i}" ${busy?"disabled":""}>Clear choice</button>`:'<span class="hint">Click scenes to choose one or more</span>'))}
-      ${lib}${runs||(it.running==="scenes"?'<div class="hint"><span class="spin" style="display:inline-block;vertical-align:middle;margin-right:8px;width:16px;height:16px"></span>The text model is analysing the existing scenes and writing new ones...</div>':(kind!=="r3"?'<div class="hint">No scenes written yet.</div>':""))}</div>`;
+    const lib=`<div class="hint" style="margin:4px 0 8px">${it.lib_total||0} saved scene${(it.lib_total||0)===1?"":"s"} in the ${K} library for this subcategory will be analysed before the new ones are written.</div>`;
+    return `<div class="r1photo">${rHead(it,i,tag+(it.running==="scenes"?'<span class="chip run">writing scenes...</span>':"")+`<button class="ghost" data-act="sc:${i}" ${busy?"disabled":""}>Run again</button>`+((it.sels||[]).length?`<span class="chip" style="border-color:var(--accent);color:var(--accent)">${it.sels.length} chosen</span><button class="ghost" data-act="clr:${i}" ${busy?"disabled":""}>Clear choice</button>`:'<span class="hint">Click scenes to choose one or more</span>'))}
+      ${lib}${runs||(it.running==="scenes"?'<div class="hint"><span class="spin" style="display:inline-block;vertical-align:middle;margin-right:8px;width:16px;height:16px"></span>The text model is analysing the existing scenes and writing new ones...</div>':'<div class="hint">No scenes written yet.</div>')}</div>`;
   }).join("");
   /* step 3 */
   const show=j.items.some(it=>(it.sels||[]).length||it.images.length||it.running==="image");
@@ -1604,7 +731,6 @@ function rRender(kind){
   }).join("");
   rRefresh(kind);
 }
-const IMAGE_NAME="gpt-image-2.5-sunburst · low";
 function rPreview(kind){
   const S=RS[kind]; if(!S.job)return;
   $$("#tab-"+kind+" pre[data-pc]").forEach(p=>{const [i,k]=p.dataset.pc.split(":").map(Number); const it0=S.job.items[i], c=rChosen(kind,it0).filter(c=>!it0.images.some(im=>im.scene_text===c.text))[k]; if(c)p.textContent=(rq(kind,"p3").value.trim()+"\n\n"+c.text).trim()});
@@ -1641,26 +767,29 @@ async function rLoadLib(kind){
 }
 
 /* ================= HISTORY ================= */
-let HIST=[]; const HSEL=new Set();
+let HIST=[];
+const HKIND={r1:"R1",r2:"R2",jw:"Jewellery",ig:"Image"};
+function histCounts(r){
+  const n=(k,w)=>`${k} ${w}${k===1?"":"s"}`, im=`<b>${r.images_done}</b> image${r.images_done===1?"":"s"}`;
+  if(r.type==="ig")return `<b>${r.photos}</b> job${r.photos===1?"":"s"} · ${im}`;
+  if(r.type==="jw")return `<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${n(r.scene_runs,"scene")} · ${im}`;
+  if(r.type==="r1")return `<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${n(r.prompt_runs,"prompt run")} · ${im}`;
+  return `<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${n(r.id_runs,"identification")} · ${n(r.scene_runs,"scene run")} · ${im}`;
+}
 function histShow(){
   const f=$("input[name=hfilter]:checked").value, q=$("#hsearch").value.trim().toLowerCase();
   const rows=HIST.filter(r=>(f==="all"||r.type===f)&&(!q||[r.title,r.folder,r.created,(r.categories||[]).join(" "),(r.models||[]).join(" "),(r.selected||[]).map(x=>x.text).join(" ")].join(" ").toLowerCase().includes(q)));
   const cost=rows.reduce((a,r)=>a+(r.cost_inr||0),0);
   $("#htot").textContent=`${rows.length} run${rows.length===1?"":"s"} · total cost ${inr(cost)}`;
-  const nsel=HSEL.size; $("#hcmp").classList.toggle("hide",!nsel); $("#hcmp").textContent=`Compare ${nsel} selected run${nsel===1?"":"s"} by image`;
+  const selLabel={ig:"Prompt",jw:"Last scene",r1:"Selected prompt"};
   $("#hlist").innerHTML=rows.length?rows.map(r=>{
-    const kind=r.type==="single"?"Single run":r.type==="jw"?"Jewellery":r.type==="ig"?"Image":rIsR(r.type)?r.type.toUpperCase():r.type==="multi"?"Multi-prompt":(r.flow==="scene"?"Batch · Scene flow":"Batch · Direct");
-    const st=r.state;
-    const open=r.type==="single"?"single":r.type==="multi"?"multi":(rIsR(r.type)||r.type==="jw"||r.type==="ig")?r.type:"batch";
-    const more=(rIsR(r.type)||r.type==="jw"||r.type==="ig")?((r.categories||[]).length?`<div class="hm">${r.categories.map(c=>esc(c).replace(/ &gt; /g," > ")).join(", ")}</div>`:"")+(r.selected||[]).map(x=>`<div class="hm"><b>${r.type==="ig"?"Prompt":r.type==="jw"?"Last scene":"Selected "+(r.type==="r1"?"prompt":"scene")}${r.selected.length>1?" ("+esc(x.photo)+")":""}:</b> <span title="${esc(x.text)}">${esc(x.text.slice(0,260))}${x.text.length>260?"...":""}</span></div>`).join(""):r.type!=="batch"?(r.models&&r.models.length?`<div class="hm">${r.models.map(esc).join(" · ")}</div>`:""):
-      ((r.categories||[]).length?`<div class="hm">${r.categories.map(c=>esc(c).replace(/ &gt; /g," > ")).join(", ")}</div>`:"");
-    const sel=r.type==="single"?`<label class="hint" style="display:block;margin-top:4px"><input type="checkbox" data-hsel="${esc(r.folder)}" ${HSEL.has(r.folder)?"checked":""}> select to compare</label>`:"";
+    const more=((r.categories||[]).length?`<div class="hm">${r.categories.map(c=>esc(c).replace(/ &gt; /g," > ")).join(", ")}</div>`:"")
+      +(r.selected||[]).map(x=>`<div class="hm"><b>${selLabel[r.type]||"Selected scene"}${r.selected.length>1?" ("+esc(x.photo)+")":""}:</b> <span title="${esc(x.text)}">${esc(x.text.slice(0,260))}${x.text.length>260?"...":""}</span></div>`).join("");
     return `<div class="card hrow">${r.thumb?`<figure class="hth"><img src="${esc(r.thumb)}" alt="" loading="lazy"></figure>`:`<div class="hth"></div>`}
-      <div class="hb"><div><span class="chip">${kind}</span> ${bchip(st)}</div>
+      <div class="hb"><div><span class="chip">${HKIND[r.type]||esc(r.type)}</span> ${bchip(r.state)}</div>
        <div class="ht">${esc((r.title||"(no title)").slice(0,160))}${(r.title||"").length>160?"...":""}</div>
-       <div class="hm">${esc(r.created)} · ${r.type==="ig"?`<b>${r.photos}</b> job${r.photos===1?"":"s"} · <b>${r.images_done}</b> image${r.images_done===1?"":"s"}`:r.type==="jw"?`<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${r.scene_runs} scene${r.scene_runs===1?"":"s"} · <b>${r.images_done}</b> image${r.images_done===1?"":"s"}`:r.type==="r1"?`<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${r.prompt_runs} prompt run${r.prompt_runs===1?"":"s"} · <b>${r.images_done}</b> image${r.images_done===1?"":"s"}`:(rIsR(r.type)&&r.type!=="r1")?`<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${r.id_runs} identification${r.id_runs===1?"":"s"} · ${r.scene_runs} scene run${r.scene_runs===1?"":"s"} · <b>${r.images_done}</b> image${r.images_done===1?"":"s"}`:r.flow==="scene"?`<b>${r.products}</b> product${r.products===1?"":"s"} · ${r.scene_runs} scene run${r.scene_runs===1?"":"s"} · <b>${r.image_runs}</b> image${r.image_runs===1?"":"s"}`:`<b>${r.images_done}</b>/${r.images_total} image${r.images_total===1?"":"s"}`}${r.failed?` · <span class="err">${r.failed} failed</span>`:""} · cost <b>${inr(r.cost_inr||0)}</b> · ${esc(r.folder)}</div>${more}
-       ${sel}<div class="links"><button class="ghost" data-hopen="${open}:${esc(r.folder)}">Open</button>${r.flow==="scene"?`<button class="ghost" data-hiter="${esc(r.folder)}">Runs &amp; costs</button>`:""}
-        ${r.type==="batch"?`<button class="ghost" data-hrev="${esc(r.folder)}">Review these</button>`:(r.type==="multi"||rIsR(r.type)||r.type==="jw"||r.type==="ig")?"":`<a class="ghost" href="/api/runs/${encodeURIComponent(r.folder)}/zip">Download zip</a>`}</div><div class="hiter hide" data-hbox="${esc(r.folder)}"></div></div></div>`;
+       <div class="hm">${esc(r.created)} · ${histCounts(r)}${r.failed?` · <span class="err">${r.failed} failed</span>`:""} · cost <b>${inr(r.cost_inr||0)}</b> · ${esc(r.folder)}</div>${more}
+       <div class="links"><button class="ghost" data-hopen="${esc(r.type)}:${esc(r.folder)}">Open</button></div></div></div>`;
   }).join(""):'<div class="card hint">No runs found.</div>';
 }
 async function loadHist(){
@@ -1670,77 +799,15 @@ async function loadHist(){
 $$("input[name=hfilter]").forEach(r=>r.onchange=histShow);
 $("#hsearch").addEventListener("input",histShow);
 $("#hreload").onclick=loadHist;
-$("#hcmp").onclick=()=>{
-  const fs=HIST.filter(r=>HSEL.has(r.folder)).sort((a,b)=>a.ts-b.ts).map(r=>r.folder);   // oldest first = prompt order
-  if(!fs.length)return;
-  gcache={}; $('nav button[data-tab="new"]').click(); pollSelected(fs); $("#result").scrollIntoView({behavior:"smooth"});
-};
-$("#hlist").addEventListener("change",e=>{const c=e.target.closest("[data-hsel]"); if(!c)return;
-  c.checked?HSEL.add(c.dataset.hsel):HSEL.delete(c.dataset.hsel);
-  const nsel=HSEL.size; $("#hcmp").classList.toggle("hide",!nsel); $("#hcmp").textContent=`Compare ${nsel} selected run${nsel===1?"":"s"} by image`});
-function iterTable(j){
-  const F=encodeURIComponent(j.folder); let tot=0; const rows=[];
-  const row=(step,run,what,when,c,note)=>{tot+=c||0; rows.push(`<tr><td>${step}</td><td class="n">${run}</td><td>${what}</td><td>${esc(when||"")}</td><td class="n">${inr(c||0)}</td><td>${note}</td></tr>`)};
-  j.items.forEach((it,n)=>{
-    const s=it.scene||{};
-    rows.push(`<tr class="grp"><td colspan="6">Product ${n+1} · ${esc(it.orig_name)}${s.category?` · ${esc(s.category)} &gt; ${esc(s.subcategory)}`:""}</td></tr>`);
-    if(s.s1_cfg||s.classify_cost_inr)row("1 Identify",1,`${esc((s.s1_cfg||{}).text_model||"")} · ${esc((s.s1_cfg||{}).effort||"")}`,"",s.classify_cost_inr,"all identify calls for this product");
-    (s.runs2||[]).forEach(r=>row("2 Scene",r.n,`${esc(r.text_model||"")} · ${esc(r.effort||"")}`,r.created,r.cost_inr,r.error?`<span class="err">failed: ${esc(r.error)}</span>`:(r.n===s.sel2?"used for step 3":"")));
-    (s.runs3||[]).forEach(r=>row("3 Image",r.n,`${esc(r.size||"")} · from scene run #${r.scene_n}`,r.created,r.cost_inr,`<a href="/outputs/${F}/${encodeURIComponent(r.file)}" target="_blank">open image</a>`));
-  });
-  return `<div class="tw"><table><thead><tr><th>Step</th><th class="n">Run</th><th>Model · effort / size</th><th>When</th><th class="n">Cost</th><th>Note</th></tr></thead><tbody>${rows.join("")}
-    <tr><td colspan="4"><b>Total</b></td><td class="n"><b>${inr(tot)}</b></td><td></td></tr></tbody></table></div>`;
-}
-$("#hlist").addEventListener("click",async e=>{
-  const it=e.target.closest("[data-hiter]");
-  if(it){const box=$(`[data-hbox="${CSS.escape(it.dataset.hiter)}"]`);
-    if(!box.classList.contains("hide")){box.classList.add("hide");return}
-    box.classList.remove("hide"); box.innerHTML='<div class="hint">Loading...</div>';
-    try{box.innerHTML=iterTable(await api("/api/batch/"+encodeURIComponent(it.dataset.hiter)))}catch(err){box.innerHTML=`<div class="err">${esc(err.message)}</div>`}
-    return}
-  const o=e.target.closest("[data-hopen]");
-  if(o){const [kind,...rest]=o.dataset.hopen.split(":"), folder=rest.join(":");
-    if(kind==="single"){$('nav button[data-tab="new"]').click(); $("#result").classList.remove("hide"); poll(folder); $("#result").scrollIntoView({behavior:"smooth"})}
-    else if(kind==="ig"){$('nav button[data-tab="ig"]').click(); igOpen(folder)}
-    else if(kind==="jw"){$('nav button[data-tab="jw"]').click(); jwOpen(folder)}
-    else if(kind==="r1"){$('nav button[data-tab="r1"]').click(); r1Open(folder)}
-    else if(rIsR(kind)&&kind!=="r1"){$('nav button[data-tab="'+kind+'"]').click(); rOpen(kind,folder)}
-    else if(kind==="multi"){gcache={}; $('nav button[data-tab="new"]').click(); pollGroup(folder); $("#result").scrollIntoView({behavior:"smooth"})}
-    else{$('nav button[data-tab="batch"]').click(); showBatch(folder)}
-    return}
-  const v=e.target.closest("[data-hrev]");
-  if(v){$('nav button[data-tab="brev"]').click(); $("#brbatch").value=v.dataset.hrev; loadBrev()}
+$("#hlist").addEventListener("click",e=>{
+  const o=e.target.closest("[data-hopen]"); if(!o)return;
+  const [kind,...rest]=o.dataset.hopen.split(":"), folder=rest.join(":");
+  if(kind==="ig"){$('nav button[data-tab="ig"]').click(); igOpen(folder)}
+  else if(kind==="jw"){$('nav button[data-tab="jw"]').click(); jwOpen(folder)}
+  else if(kind==="r1"){$('nav button[data-tab="r1"]').click(); r1Open(folder)}
+  else if(kind==="r2"){$('nav button[data-tab="r2"]').click(); rOpen("r2",folder)}
 });
 
-/* ================= SCENE LIBRARY ================= */
-const LIBHINT={scene:"Every scene the Batch scene flow has written, grouped as category > subcategory. Later runs on the same subcategory are told to be different from these.",
-  r2:"The R2 library, separate from the others: only the scenes you picked in R2 step 2 are saved here (selected = picked, done = an image was made from it, replaced = you picked another one).",
-  r4:"The R4 library, separate from the others: only the scenes you picked in R4 step 2 are saved here (selected = picked, done = an image was made from it, replaced = you picked another one).",
-  r3:"The R3 library, separate from the others: every scene the AI wrote in R3 step 2 is saved here (unused = not used yet, used = an image was made from it)."};
-async function loadLib(){
-  const box=$("#liblist"), which=$("input[name=libsel]:checked").value;
-  $("#libhint").textContent=LIBHINT[which]; $("#libtot").textContent="";
-  try{
-    if(which==="scene"){
-      const {categories}=await api("/api/scene/library");
-      const n=categories.reduce((a,c)=>a+c.subcategories.reduce((b,s)=>b+s.scenes.length,0),0);
-      $("#libtot").textContent=`${categories.length} categor${categories.length===1?"y":"ies"} · ${n} scene${n===1?"":"s"}`;
-      box.innerHTML=categories.length?categories.map(c=>`<div class="card"><h2 style="font-size:17px">${esc(c.name)}</h2>`+c.subcategories.map(s=>`<div class="sub" style="color:var(--ink);font-weight:700;margin-top:10px">${esc(s.name)} <span class="chip">${s.scenes.length} scene${s.scenes.length===1?"":"s"}</span></div>`
-        +s.scenes.map((x,i)=>`<div class="box" style="margin:6px 0"><details><summary>${i+1}. ${esc(x.concept||"(no name)")} <span class="hint">· ${esc(x.created.replace("T"," "))} · ${esc(x.status)}</span></summary><div class="hint" style="padding:4px 0">${esc(x.summary)}</div>${x.file?`<figure style="max-width:200px"><img src="/outputs/${encodeURIComponent(x.folder)}/${encodeURIComponent(x.file)}" alt="" loading="lazy"></figure>`:""}<div class="hint">${esc(x.folder)}</div></details></div>`).join("")).join("")+`</div>`).join(""):'<div class="card hint">No scenes yet. Run the scene flow in the Batch tab.</div>';
-      return;
-    }
-    const {categories}=await api(`/api/rf/${which}/library`);
-    const all=categories.flatMap(c=>c.subcategories.flatMap(s=>s.scenes)), st={};
-    all.forEach(x=>st[x.status]=(st[x.status]||0)+1);
-    $("#libtot").textContent=`${categories.length} categor${categories.length===1?"y":"ies"} · ${all.length} scene${all.length===1?"":"s"}`+(all.length?" ("+Object.entries(st).map(([k,v])=>`${v} ${k}`).join(", ")+")":"");
-    box.innerHTML=categories.length?categories.map(c=>`<div class="card"><h2 style="font-size:17px">${esc(c.name)}</h2>`+c.subcategories.map(s=>`<div class="sub" style="color:var(--ink);font-weight:700;margin-top:10px">${esc(s.name)} <span class="chip">${s.scenes.length} scene${s.scenes.length===1?"":"s"}</span></div>`
-      +s.scenes.map((x,i)=>`<div class="box" style="margin:6px 0"><details><summary>${i+1}. ${esc((x.text||"").split("\n")[0].replace(/^CONCEPT:\s*/i,"").slice(0,100)||"(no name)")} <span class="hint">· ${esc((x.created||"").replace("T"," "))} · <b>${esc(x.status)}</b>${x.photo?" · "+esc(x.photo):""}</span></summary><pre style="white-space:pre-wrap;font-size:13px">${esc(x.text)}</pre>${x.file?`<figure style="max-width:200px"><img src="/outputs/${encodeURIComponent(x.folder)}/${encodeURIComponent(x.file)}" alt="" loading="lazy"></figure>`:""}<div class="hint">${esc(x.folder||"")}${x.text_model?" · written by "+esc(x.text_model)+" ("+esc(x.effort)+")":""}</div></details></div>`).join("")).join("")+`</div>`).join(""):`<div class="card hint">The ${which.toUpperCase()} library is empty. Run steps 1 and 2 in the ${which.toUpperCase()} tab to fill it.</div>`;
-  }catch(e){box.innerHTML=`<div class="card err">${esc(e.message)}</div>`}
-}
-$$("input[name=libsel]").forEach(r=>r.onchange=loadLib); $("#libreload").onclick=loadLib;
-
-sinit().catch(e=>{$("#sfmsg").textContent="Could not load scene options: "+e.message});
-init().catch(e=>{$("#msg").textContent="Could not load: "+e.message});
 /* ================= Jewellery ================= */
 let JWO=null, JW={folder:"",job:null}, jwfiles=[], jwtimer=null, jwready=false;
 const jwBusy=()=>!!(JW.job&&JW.job.items.some(i=>i.running));
