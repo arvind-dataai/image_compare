@@ -50,6 +50,9 @@ LOG_FIELDS = [
 # (Gemini API pricing page). The app maps quality low/medium/high -> 1K/2K/4K.
 NANO_MODELS = {
     "gemini-nano-banana-2.1": {"in": 1.50, "out": 30.00, "per_image": {"1K": 0.0336, "2K": 0.0504, "4K": 0.113}},
+    # "flat": billed at the list price per output image (Gemini API pricing page), input tokens (a fraction of a paisa) not added.
+    "gemini-3-pro-image": {"flat": True, "per_image": {"1K": 0.134, "2K": 0.134, "4K": 0.24}},        # Nano Banana Pro
+    "gemini-3.1-flash-lite-image": {"flat": True, "per_image": {"1K": 0.0336, "2K": 0.0336, "4K": 0.0336}},  # Nano Banana 2 Lite (1K only)
 }
 NANO_SIZE_FOR_QUALITY = {"low": "1K", "medium": "2K", "high": "4K"}
 
@@ -85,6 +88,8 @@ def compute_cost(usage, quality="high", model=None):
         return META_MODELS[model]["per_image"] * USD_TO_INR, "price list", 0, 0
     if model in NANO_MODELS:                    # usage was normalised by main._generate_nano
         r = NANO_MODELS[model]
+        if r.get("flat"):
+            return r["per_image"][NANO_SIZE_FOR_QUALITY.get(quality, "2K")] * USD_TO_INR, "price list", 0, 0
         in_tok, out_tok = int(u.get("input_tokens") or 0), int(u.get("output_tokens") or 0)
         if in_tok or out_tok:
             return (in_tok * r["in"] + out_tok * r["out"]) / 1_000_000 * USD_TO_INR, "usage", in_tok, out_tok

@@ -98,11 +98,12 @@ def _generate_nano(image, prompt: str, size: str, model: str, quality: str):
     cfg = {}
     if os.getenv("NANO_THINKING"):                     # optional: minimal | medium | high
         cfg["generation_config"] = {"thinking_level": os.getenv("NANO_THINKING")}
+    photos = image if isinstance(image, list) else [image]      # one photo, or several sent together
     try:
         it = _gemini_client().interactions.create(
             model=model,
-            input=[{"type": "text", "text": prompt},
-                   {"type": "image", "data": base64.b64encode(image[1]).decode("ascii"), "mime_type": image[2] or "image/png"}],
+            input=[{"type": "text", "text": prompt}]
+                  + [{"type": "image", "data": base64.b64encode(im[1]).decode("ascii"), "mime_type": im[2] or "image/png"} for im in photos],
             response_format={"type": "image", "aspect_ratio": _aspect_for(size),
                              "image_size": NANO_SIZE_FOR_QUALITY.get(quality, "2K")},
             **cfg,

@@ -23,7 +23,7 @@ import imgchoices
 import main as core
 
 router = APIRouter()
-IMAGE_CHOICES = ("flare-low", "sunburst-low")
+IMAGE_CHOICES = tuple(imgchoices.CHOICES)          # every image model
 _FOLDER = re.compile(r"^ig_\d+_[A-Za-z0-9_.+\-]+$")
 LOCK = threading.RLock()
 POOL = ThreadPoolExecutor(max_workers=int(__import__("os").getenv("WEB_BATCH_WORKERS", "3")))
@@ -154,7 +154,7 @@ def _check(prompt: str, size: str, choice: str) -> str:
 def ig_options():
     from webapp import SIZES
     return {"sizes": [{"id": k, "label": v} for k, v in SIZES.items()], "max_photos": MAX_PHOTOS,
-            "image_choices": [c for c in imgchoices.for_page() if c["id"] in IMAGE_CHOICES]}
+            "image_choices": imgchoices.for_page(IMAGE_CHOICES)}
 
 
 @router.post("/api/ig/run")

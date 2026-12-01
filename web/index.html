@@ -1018,7 +1018,7 @@ function igRefresh(){
   if(has)$("#igHasRun").textContent=`${IG.job.items.length} image job${IG.job.items.length===1?"":"s"} in this run. Change the prompt, model or size and press the button to make more images (each one is kept).`;
   $("#iggo").disabled=!($("#igp").value.trim()&&n&&!busy); $("#iggo").textContent=has?"Make more images":"Make the image";
   const c=IGO.image_choices.find(x=>x.id===$("#igim").value)||{est_inr_1024:0};
-  const [w,h]=$("#igsize").value.split("x").map(Number), px=w*h/1048576;
+  const [w,h]=$("#igsize").value.split("x").map(Number), px=c.flat?1:w*h/1048576;   // Nano, Muse: price does not depend on size
   $("#igest").innerHTML=n?`${n} image${n===1?"":"s"} · rough estimate <b>≈ ${inr(n*c.est_inr_1024*px)}</b>`:"";
   if(has){$("#igLabel").textContent=IG.job.name||"Image run"; $("#igCost").textContent="cost so far "+inr(IG.job.total_inr||0); $("#igCost").classList.remove("hide")}
   else{$("#igLabel").textContent="New image run"; $("#igCost").classList.add("hide")}
