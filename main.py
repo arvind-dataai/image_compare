@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
 from openai import OpenAI, OpenAIError
 
-from costing import META_MODELS, NANO_MODELS, NANO_SIZE_FOR_QUALITY, USD_TO_INR, _as_dict, compute_cost, log_cost, total_so_far
+from costing import MAI_MODELS, META_MODELS, NANO_MODELS, NANO_SIZE_FOR_QUALITY, USD_TO_INR, _as_dict, compute_cost, log_cost, total_so_far
 
 load_dotenv()
 os.environ["TZ"] = "Asia/Kolkata"          # every timestamp (runs, History, cost log) is in Indian Standard Time
@@ -162,6 +162,58 @@ def _generate_muse(image, prompt: str, size: str, model: str, quality: str):
     return base64.b64decode(b64), None
 
 
+def _find_b64(obj):
+    """The longest base64-looking string anywhere in a JSON reply (the API's exact field name is not relied on)."""
+    best = ""
+    if isinstance(obj, str):
+        return obj if len(obj) > 1000 else ""
+    if isinstance(obj, dict):
+        for k in ("b64_json", "image", "data"):               # the likely names first
+            if k in obj:
+                f = _find_b64(obj[k])
+                if f:
+                    return f
+        for v in obj.values():
+            f = _find_b64(v)
+            if len(f) > len(best):
+                best = f
+    elif isinstance(obj, list):
+        for v in obj:
+            f = _find_b64(v)
+            if len(f) > len(best):
+                best = f
+    return best
+
+
+def _generate_mai(image, prompt: str, size: str, model: str, quality: str):
+    """Microsoft MAI Image on Microsoft Foundry: edit (photo(s) + prompt -> image). Needs MAI_ENDPOINT and MAI_API_KEY in .env.
+    The deployment name defaults to the model name; override with MAI_DEPLOYMENT_<MODEL> (e.g. MAI_DEPLOYMENT_MAI_IMAGE_2_7_FLASH)."""
+    import httpx
+    endpoint, key = (os.getenv("MAI_ENDPOINT") or "").rstrip("/"), os.getenv("MAI_API_KEY")
+    if not endpoint or not key:
+        raise HTTPException(400, "Microsoft MAI needs MAI_ENDPOINT and MAI_API_KEY in the server's .env file.")
+    deployment = os.getenv("MAI_DEPLOYMENT_" + re.sub(r"[^A-Za-z0-9]+", "_", model).upper()) or model
+    w, h = (int(x) for x in size.lower().split("x"))
+    photos = image if isinstance(image, list) else [image]
+    if len(photos) > 5:
+        raise HTTPException(400, "Microsoft MAI takes at most 5 photos per image.")
+    files = [("image", (im[0] or "photo.png", im[1], im[2] or "image/png")) for im in photos]   # repeated field "image"
+    try:
+        r = httpx.post(f"{endpoint}/mai/v1/images/edits", headers={"api-key": key}, timeout=300,
+                       data={"model": deployment, "prompt": prompt, "width": str(w), "height": str(h)}, files=files)
+    except httpx.HTTPError as e:
+        raise HTTPException(502, f"Microsoft error: {e}")
+    if r.status_code >= 300:
+        raise HTTPException(502, f"Microsoft error {r.status_code}: {r.text[:300]}")
+    try:
+        b64 = _find_b64(r.json())
+    except ValueError:
+        b64 = ""
+    if not b64:
+        raise HTTPException(502, "Microsoft returned no image data.")
+    return base64.b64decode(b64), None
+
+
 def generate_text(provider: str, model: str, effort: str, instructions: str, user_text: str, image):
     """One text-model call that reads photo(s). provider: openai | google | meta.
     `image` is one (name, bytes, content-type) tuple or a list of them. user_text is sent as written.
@@ -214,6 +266,8 @@ def _generate(image, prompt: str, size: str, model: str, quality: str):
         return _generate_nano(image, prompt, size, model, quality)
     if model in META_MODELS:
         return _generate_muse(image, prompt, size, model, quality)
+    if model in MAI_MODELS:
+        return _generate_mai(image, prompt, size, model, quality)
     try:
         # `image` may be one tuple or a list of them (several photos of one product)
         result = client.images.edit(model=model, image=image, prompt=prompt, size=size, quality=quality)

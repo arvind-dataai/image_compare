@@ -15,6 +15,8 @@ CHOICES = {
     "pro-2k": ("gemini-3-pro-image", "medium", "Nano Banana Pro (2K)"),
     "pro-4k": ("gemini-3-pro-image", "high", "Nano Banana Pro (4K)"),
     "lite": ("gemini-3.1-flash-lite-image", "low", "Nano Banana 2 Lite (1K)"),
+    "mai": ("mai-image-2.7", "low", "Microsoft MAI Image 2.7"),
+    "mai-flash": ("mai-image-2.7-flash", "low", "Microsoft MAI Image 2.7 Flash"),
 }
 DEFAULT = "sunburst-low"
 BASIC = ("sunburst-low", "flare-low", "nano", "muse")      # what R1, R2 and the Jewellery tab offer

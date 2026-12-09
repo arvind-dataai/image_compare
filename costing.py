@@ -59,11 +59,16 @@ NANO_SIZE_FOR_QUALITY = {"low": "1K", "medium": "2K", "high": "4K"}
 # Meta Muse Image: flat price per successfully generated image (Meta pricing page), no quality levels.
 META_MODELS = {"muse-image-1.0": {"per_image": 0.01}}
 
+# Microsoft MAI Image (Microsoft Foundry, public preview): about USD per image at 1024x1024 (list price per 1,000 images / 1,000).
+MAI_MODELS = {"mai-image-2.7": {"per_image": 0.035}, "mai-image-2.7-flash": {"per_image": 0.0102}}
+
 
 def estimate_inr(quality, model=None):
     """Rough rupee estimate for one image (1024x1024 for OpenAI models; the tier price for Nano Banana)."""
     if model in META_MODELS:
         return META_MODELS[model]["per_image"] * USD_TO_INR
+    if model in MAI_MODELS:
+        return MAI_MODELS[model]["per_image"] * USD_TO_INR
     if model in NANO_MODELS:
         tier = NANO_SIZE_FOR_QUALITY.get(quality, "2K")
         return NANO_MODELS[model]["per_image"][tier] * USD_TO_INR
@@ -86,6 +91,8 @@ def compute_cost(usage, quality="high", model=None):
     u = _as_dict(usage)
     if model in META_MODELS:                    # flat price per image; the usage tokens Meta returns are not billed
         return META_MODELS[model]["per_image"] * USD_TO_INR, "price list", 0, 0
+    if model in MAI_MODELS:                     # Microsoft MAI: list price per image
+        return MAI_MODELS[model]["per_image"] * USD_TO_INR, "price list", 0, 0
     if model in NANO_MODELS:                    # usage was normalised by main._generate_nano
         r = NANO_MODELS[model]
         if r.get("flat"):
