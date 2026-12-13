@@ -1,11 +1,12 @@
 """Image tab: photo(s) + your prompt -> image, with Flare (low) or Sunburst (low). Nothing else is added to your prompt.
 
   GET  /api/ig/options          image models (flare low, sunburst low), sizes
-  POST /api/ig/run              photos + prompt + model + size -> starts the images, returns {folder}
+  POST /api/ig/run              photos + prompts (JSON list) + image_choices (JSON list) + size -> starts the images, returns {folder}
   GET  /api/ig/{folder}         the whole run
-  POST /api/ig/{folder}/image   make another image (new prompt / model / size allowed), for all photos or the chosen ones
+  POST /api/ig/{folder}/image   more images (new prompts / models / size allowed), for all photos or the chosen ones
 
 Photos can be made one image each ("separate") or all sent together as references for ONE image ("together").
+Several prompts and several models can be given: every photo job x prompt x model is made as its own image (up to MAX_COMBOS per request).
 Stored in outputs/ig_<n>_<name>/ig.json and listed in History.
 """
 import copy
@@ -59,7 +60,7 @@ def _get(folder: str) -> dict:
             raise HTTPException(404, "Image run not found.")
         for it in job["items"]:
             if it.get("running"):
-                it["running"], it["error"] = False, "Stopped: the server restarted before this finished."
+                it["running"], it["error"] = 0, "Stopped: the server restarted before this finished."
         JOBS[folder] = job
         return job
 
@@ -92,79 +93,106 @@ def _images_of(folder: str, it: dict):
     return out[0] if len(out) == 1 else out
 
 
-def _do(job: dict, i: int, prompt: str, size: str, choice: str):
-    it, folder = job["items"][i], job["folder"]
+def _do(job: dict, task: dict):
+    """One image: photo item `i`, one prompt, one model. `task` = {i, prompt, pno, choice, cno, size, batch}."""
+    i, it, folder = task["i"], job["items"][task["i"]], job["folder"]
     err = ""
     try:
-        model, quality = imgchoices.pick(choice)
+        model, quality = imgchoices.pick(task["choice"])
         with LOCK:
-            n = max(it.get("seq", 0), len(it["images"])) + 1
-            it["seq"] = n
-        png, usage = core._generate(_images_of(folder, it), prompt, size, model, quality)
+            it["seq"] = max(it.get("seq", 0), len(it["images"])) + 1
+            n = it["seq"]
+        png, usage = core._generate(_images_of(folder, it), task["prompt"], task["size"], model, quality)
         fname = f"out_{i + 1:03d}_{core.safe_name(it['orig_name'])}_{n}.png"
-        cost = core._store(core.OUTPUT_DIR / folder, fname, png, usage, size, model, quality, f"image tab | {folder}")
+        cost = core._store(core.OUTPUT_DIR / folder, fname, png, usage, task["size"], model, quality, f"image tab | {folder}")
         with LOCK:
-            it["images"].append({"n": n, "created": _now(), "prompt": prompt, "size": size, "image_model": model, "quality": quality,
-                                 "choice": choice, "file": fname, "cost_inr": round(cost, 4),
+            it["images"].append({"n": n, "created": _now(), "prompt": task["prompt"], "size": task["size"], "image_model": model,
+                                 "quality": quality, "choice": task["choice"], "file": fname, "cost_inr": round(cost, 4),
+                                 "batch": task["batch"], "prompt_no": task["pno"], "model_no": task["cno"],
                                  "usage": usage if isinstance(usage, dict) else core._as_dict(usage)})
             job["total_inr"] = round(job.get("total_inr", 0) + cost, 4)
-            job["size"], job["prompt"], job["choice"] = size, prompt, choice
     except Exception as e:
         err = str(getattr(e, "detail", None) or e)
     with LOCK:
-        it.update(running=False, error=err)
+        it["running"] = max(0, int(it.get("running") or 0) - 1)
+        if err:
+            label = (imgchoices.CHOICES.get(task["choice"]) or ("", "", task["choice"]))[2]
+            it.setdefault("errors", []).append({"batch": task["batch"], "prompt_no": task["pno"], "choice": task["choice"],
+                                                "label": label, "error": err})
+            it["error"] = f"Prompt {task['pno']} · {label}: {err}"
         _save(job)
 
 
-def _run(job: dict, todo: list, prompt: str, size: str, choice: str):
+def _run(job: dict, tasks: list):
     try:
-        list(POOL.map(lambda i: _do(job, i, prompt, size, choice), todo))
+        list(POOL.map(lambda t: _do(job, t), tasks))
     except Exception as e:
         with LOCK:
-            for i in todo:
-                if job["items"][i].get("running"):
-                    job["items"][i].update(running=False, error=str(e))
+            for t in tasks:
+                job["items"][t["i"]]["running"] = 0
+            for t in tasks[:1]:
+                job["items"][t["i"]]["error"] = str(e)
             _save(job)
 
 
-def _start(job: dict, todo: list, prompt: str, size: str, choice: str):
+def _start(job: dict, todo: list, prompts: list, choices: list, size: str):
+    """One image for every photo in `todo` x every prompt x every model."""
     with LOCK:
         busy = [i + 1 for i in todo if job["items"][i].get("running")]
         if busy:
             raise HTTPException(409, f"Photo {', '.join(map(str, busy))} is still working. Wait for it to finish.")
+        job["batch"] = job.get("batch", 0) + 1
+        batch = job["batch"]
+        tasks = [{"i": i, "prompt": p, "pno": pn, "choice": c, "cno": cn, "size": size, "batch": batch}
+                 for i in todo for pn, p in enumerate(prompts, start=1) for cn, c in enumerate(choices, start=1)]
         for i in todo:
-            job["items"][i].update(running=True, error="")
+            job["items"][i].update(running=len(prompts) * len(choices), error="", errors=[])
+        job["size"], job["prompts"], job["choices"] = size, prompts, choices
         _save(job)
-    threading.Thread(target=_run, args=(job, todo, prompt, size, choice), daemon=True).start()
+    threading.Thread(target=_run, args=(job, tasks), daemon=True).start()
 
 
-def _check(prompt: str, size: str, choice: str) -> str:
-    prompt = prompt.strip()
-    if not prompt:
-        raise HTTPException(400, "Write the image prompt.")
-    if len(prompt) > 30000:
-        raise HTTPException(400, "The prompt is too long (limit 30,000 characters).")
-    if choice not in IMAGE_CHOICES:
-        raise HTTPException(400, "Choose the image model.")
+MAX_COMBOS = 40       # photos x prompts x models in one request, so a slip cannot start hundreds of paid calls
+
+
+def _check(prompts_json: str, choices_json: str, size: str, photos: int) -> tuple:
+    try:
+        prompts, choices = json.loads(prompts_json), json.loads(choices_json)
+        assert isinstance(prompts, list) and isinstance(choices, list)
+    except Exception:
+        raise HTTPException(400, "Bad prompt or model list.")
+    prompts = list(dict.fromkeys(str(p).strip() for p in prompts if str(p).strip()))
+    choices = list(dict.fromkeys(str(c) for c in choices))
+    if not prompts:
+        raise HTTPException(400, "Write at least one prompt.")
+    if any(len(p) > 30000 for p in prompts):
+        raise HTTPException(400, "A prompt is too long (limit 30,000 characters).")
+    if not choices or any(c not in IMAGE_CHOICES for c in choices):
+        raise HTTPException(400, "Choose at least one image model.")
     core._check_size(size)
-    return prompt
+    total = photos * len(prompts) * len(choices)
+    if total > MAX_COMBOS:
+        raise HTTPException(400, f"That is {photos} photo job(s) x {len(prompts)} prompt(s) x {len(choices)} model(s) = {total} images. "
+                                 f"The limit is {MAX_COMBOS} per request. Remove some prompts or models.")
+    return prompts, choices
 
 
 @router.get("/api/ig/options")
 def ig_options():
     from webapp import SIZES
-    return {"sizes": [{"id": k, "label": v} for k, v in SIZES.items()], "max_photos": MAX_PHOTOS,
+    return {"sizes": [{"id": k, "label": v} for k, v in SIZES.items()], "max_photos": MAX_PHOTOS, "max_combos": MAX_COMBOS,
             "image_choices": imgchoices.for_page(IMAGE_CHOICES)}
 
 
 @router.post("/api/ig/run")
-async def ig_run(images: list[UploadFile] = File(...), prompt: str = Form(...), size: str = Form("1088x1360"),
-                 image_choice: str = Form(...), mode: str = Form("separate"), name: str = Form("")):
-    prompt = _check(prompt, size, image_choice)
+async def ig_run(images: list[UploadFile] = File(...), prompts: str = Form(...), size: str = Form("1088x1360"),
+                 image_choices: str = Form(...), mode: str = Form("separate"), name: str = Form("")):
     if not images:
         raise HTTPException(400, "Add at least one photo.")
     if len(images) > MAX_PHOTOS:
         raise HTTPException(400, f"Too many photos ({len(images)}). The limit is {MAX_PHOTOS} per run.")
+    jobs_n = 1 if (mode == "together" and len(images) > 1) else len(images)
+    prompts_l, choices_l = _check(prompts, image_choices, size, jobs_n)
     read = [await core._read_image(up) for up in images]
     d = _new_folder(name or "image")
     files = []
@@ -176,14 +204,14 @@ async def ig_run(images: list[UploadFile] = File(...), prompt: str = Form(...), 
     together = mode == "together" and len(files) > 1
     groups = [files] if together else [[f] for f in files]
     items = [{"inputs": [f[0] for f in g], "orig_name": (g[0][1] if len(g) == 1 else f"{len(g)} photos together"), "images": [],
-              "running": False, "error": ""} for g in groups]
+              "running": 0, "error": "", "errors": []} for g in groups]
     job = {"folder": d.name, "flow": "ig", "name": name.strip() or "Image", "created": _now(), "mode": "together" if together else "separate",
-           "size": size, "prompt": prompt, "choice": image_choice, "total_inr": 0, "items": items}
+           "size": size, "prompts": prompts_l, "choices": choices_l, "batch": 0, "total_inr": 0, "items": items}
     with LOCK:
         JOBS[d.name] = job
     _save(job)
-    _start(job, list(range(len(items))), prompt, size, image_choice)
-    return {"folder": d.name, "items": len(items)}
+    _start(job, list(range(len(items))), prompts_l, choices_l, size)
+    return {"folder": d.name, "items": len(items), "images": len(items) * len(prompts_l) * len(choices_l)}
 
 
 @router.get("/api/ig/{folder}")
@@ -192,9 +220,8 @@ def ig_get(folder: str):
 
 
 @router.post("/api/ig/{folder}/image")
-def ig_image(folder: str, prompt: str = Form(...), size: str = Form("1088x1360"), image_choice: str = Form(...), indexes: str = Form("")):
+def ig_image(folder: str, prompts: str = Form(...), size: str = Form("1088x1360"), image_choices: str = Form(...), indexes: str = Form("")):
     job = _get(folder)
-    prompt = _check(prompt, size, image_choice)
     n = len(job["items"])
     try:
         todo = sorted({int(x) for x in indexes.split(",") if x.strip() != ""}) if indexes.strip() else list(range(n))
@@ -202,8 +229,9 @@ def ig_image(folder: str, prompt: str = Form(...), size: str = Form("1088x1360")
         raise HTTPException(400, "Bad photo list.")
     if not todo or any(i < 0 or i >= n for i in todo):
         raise HTTPException(400, "Unknown photo.")
-    _start(job, todo, prompt, size, image_choice)
-    return {"started": len(todo)}
+    prompts_l, choices_l = _check(prompts, image_choices, size, len(todo))
+    _start(job, todo, prompts_l, choices_l, size)
+    return {"started": len(todo) * len(prompts_l) * len(choices_l)}
 
 
 def list_rows() -> list:
@@ -227,7 +255,7 @@ def list_rows() -> list:
             "type": "ig", "flow": "ig", "folder": p.name, "created": job["created"], "ts": ts, "title": job.get("name") or "Image",
             "state": "running" if any(it.get("running") for it in items) else "done", "thumb": thumb,
             "photos": len(items), "images_done": len(imgs), "images_total": len(imgs),
-            "failed": sum(1 for it in items if it.get("error")), "cost_inr": round(job.get("total_inr", 0), 4),
+            "failed": sum(len(it.get("errors") or ([1] if it.get("error") else [])) for it in items), "cost_inr": round(job.get("total_inr", 0), 4),
             "models": list(dict.fromkeys(f"{r['image_model']} {r['quality']}" for r in imgs)),
             "categories": [], "selected": [{"photo": it["orig_name"], "text": r["prompt"]} for it in items for r in it["images"][-1:]][:8],
         })
