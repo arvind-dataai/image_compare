@@ -14,4 +14,4 @@ Absolute Physical Realism Everything in the scene must obey real-world physics: 
 
 Display Realism Mandatory — strictly enforced: whenever a display bust, stand, holder, tray, or cushion is used, every jewelry piece must fit naturally, securely, and precisely onto its display, following its contours and curvature with physically accurate positioning, contact, and support. Floating, misaligned, improperly fitted, or unnaturally placed jewelry is strictly prohibited.
 
-Scene Restrictions No humans, no body parts, no visible text, no logos, no watermarks, and no unnecessary or distracting accessories. If bangles are present, show them resting upright on their lower edges with their circular openings visible, or resting downward along their circumference.
+Scene Restrictions No humans, no body parts, no visible text, no logos, no watermarks, and no unnecessary or distracting accessories. If bangles are present, show them resting upright on their lower edges with their circular openings visible, or resting downward along their circumference, show total number of bangles that are present in original image never increase or decrease the count.
