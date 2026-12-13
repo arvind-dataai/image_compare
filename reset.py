@@ -5,6 +5,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Form, HTTPException
 
+import editorial
 import imggen
 import jewel
 import main as core
@@ -13,7 +14,7 @@ import rflow
 
 router = APIRouter()
 BASE = Path(core.COST_LOG).parent
-_MODULES = (r1, rflow, jewel, imggen)
+_MODULES = (r1, rflow, jewel, imggen, editorial)
 
 
 def _busy() -> bool:

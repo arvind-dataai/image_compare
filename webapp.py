@@ -92,5 +92,7 @@ def history():
     rows.extend(rflow.list_rows())
     rows.extend(jewel.list_rows())
     rows.extend(imggen.list_rows())
+    import editorial
+    rows.extend(editorial.list_rows())
     rows.sort(key=lambda r: -r["ts"])
     return {"runs": rows}

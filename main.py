@@ -314,3 +314,5 @@ from jewel import router as jewel_router  # noqa: E402  (Jewellery tab: 15 scene
 app.include_router(jewel_router)
 from imggen import router as imggen_router  # noqa: E402  (Image tab: photos + your prompt -> flare / sunburst image)
 app.include_router(imggen_router)
+from editorial import router as editorial_router  # noqa: E402  (Editorial tab: your prompts inserted into a master prompt)
+app.include_router(editorial_router)

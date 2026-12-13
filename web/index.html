@@ -127,6 +127,7 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed}
   <button data-tab="r2">R2</button>
   <button data-tab="jw">Jewellery</button>
   <button data-tab="ig">Image</button>
+  <button data-tab="ed">Editorial</button>
   <button data-tab="hist">History</button>
 </nav>
 
@@ -267,6 +268,45 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed}
   <div id="igout" class="hide" style="margin-top:14px"></div>
  </div>
 </section>
+<section id="tab-ed" class="hide">
+ <div class="hero-lite">
+  <span class="t" id="edLabel">New editorial run</span>
+  <span class="chip hide" id="edCost"></span>
+  <button class="ghost" id="edNew">Start a new run</button>
+ </div>
+ <div class="stepcard s1">
+  <div class="stephead"><span class="num">1</span><div><b>Your prompts are inserted into the master prompt: make the editorial images</b><div class="hint" style="margin:0">Each prompt you write is placed into the master prompt at the {{USER_PROMPT}} line (after the first two paragraphs, before "Concept High-End Editorial..."), then sent with the photo. Each prompt and model combination becomes its own result.</div></div></div>
+  <div class="form">
+   <div>
+    <div id="edUpload">
+     <h2>Photo(s) <span class="hint">(one or many)</span></h2>
+     <label class="drop" id="eddrop"><input type="file" id="edfile" accept="image/png,image/jpeg,image/webp" multiple class="hide">
+       <div>Click or drop photos here (PNG, JPEG, WEBP)</div></label>
+     <div id="edthumbs" class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px"></div>
+     <div id="edmodebox" class="hide" style="margin-top:8px">
+       <label class="hint" style="display:block"><input type="radio" name="edmode" value="separate" checked> One result set for each photo</label>
+       <label class="hint" style="display:block"><input type="radio" name="edmode" value="together"> Send all photos together as references for ONE result set</label>
+     </div>
+     <input id="edname" type="text" placeholder="Run name (optional)" style="margin-top:8px;width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px">
+    </div>
+    <div id="edHasRun" class="hint hide"></div>
+    <div class="sub" style="margin:14px 0 4px">Image models <span class="hint">(tick one or several)</span></div>
+    <div id="edmodels" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px"></div>
+    <div class="sub" style="margin:12px 0 3px">Size</div><select id="edsize"></select>
+   </div>
+   <div>
+    <h2>Your prompts <button class="ghost" id="edaddp" style="float:right;padding:2px 10px;font-size:12.5px">+ Add prompt</button></h2>
+    <div id="edprompts"></div>
+    <details id="edmasterbox" style="margin-top:6px"><summary class="hint" style="cursor:pointer"><b>Master prompt</b> (your prompts go where the line <code>{{USER_PROMPT}}</code> is)</summary>
+     <textarea id="edmaster" style="min-height:320px;margin-top:6px"></textarea>
+     <div class="cc"><span id="cc_edmaster">0</span> characters · <button type="button" class="ghost" id="edmreset" style="padding:1px 9px;font-size:12.5px">Reset to default</button> <span id="edmwarn" class="err"></span></div>
+     <p class="hint">Move the <code>{{USER_PROMPT}}</code> line to change where your prompt is inserted. It must appear exactly once.</p></details>
+   </div>
+  </div>
+  <div class="runrow"><button class="primary" id="edgo" disabled>Make the images</button><span class="est" id="edest"></span><span class="msg" id="edmsg"></span></div>
+  <div id="edout" class="hide" style="margin-top:14px"></div>
+ </div>
+</section>
 
 <!-- ============ HISTORY ============ -->
 <section id="tab-hist" class="hide">
@@ -278,6 +318,7 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed}
     <label><input type="radio" name="hfilter" value="r2">R2</label>
             <label><input type="radio" name="hfilter" value="jw">Jewellery</label>
     <label><input type="radio" name="hfilter" value="ig">Image</label>
+    <label><input type="radio" name="hfilter" value="ed">Editorial</label>
        </div>
    <input id="hsearch" type="text" placeholder="Search prompt, name, category or folder" style="flex:1;min-width:200px">
    <button class="ghost" id="hreload">Refresh</button>
@@ -304,8 +345,8 @@ async function api(path,opts){
 /* ---------- tabs ---------- */
 $$("nav button").forEach(b=>b.onclick=()=>{
   $$("nav button").forEach(x=>x.classList.toggle("on",x===b));
-  ["r1","r2","jw","ig","hist"].forEach(t=>$("#tab-"+t).classList.toggle("hide",t!==b.dataset.tab));
-  if(b.dataset.tab==="r1")r1Init(); if(b.dataset.tab==="jw")jwInit(); if(b.dataset.tab==="ig")igInit(); if(b.dataset.tab==="r2")rInit("r2"); if(b.dataset.tab==="hist")loadHist();
+  ["r1","r2","jw","ig","ed","hist"].forEach(t=>$("#tab-"+t).classList.toggle("hide",t!==b.dataset.tab));
+  if(b.dataset.tab==="r1")r1Init(); if(b.dataset.tab==="jw")jwInit(); if(b.dataset.tab==="ig")igInit(); if(b.dataset.tab==="ed")edInit(); if(b.dataset.tab==="r2")rInit("r2"); if(b.dataset.tab==="hist")loadHist();
 });
 
 /* ---------- lightbox ---------- */
@@ -770,10 +811,10 @@ async function rLoadLib(kind){
 
 /* ================= HISTORY ================= */
 let HIST=[];
-const HKIND={r1:"R1",r2:"R2",jw:"Jewellery",ig:"Image"};
+const HKIND={r1:"R1",r2:"R2",jw:"Jewellery",ig:"Image",ed:"Editorial"};
 function histCounts(r){
   const n=(k,w)=>`${k} ${w}${k===1?"":"s"}`, im=`<b>${r.images_done}</b> image${r.images_done===1?"":"s"}`;
-  if(r.type==="ig")return `<b>${r.photos}</b> job${r.photos===1?"":"s"} · ${im}`;
+  if(r.type==="ig"||r.type==="ed")return `<b>${r.photos}</b> job${r.photos===1?"":"s"} · ${im}`;
   if(r.type==="jw")return `<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${n(r.scene_runs,"scene")} · ${im}`;
   if(r.type==="r1")return `<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${n(r.prompt_runs,"prompt run")} · ${im}`;
   return `<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${n(r.id_runs,"identification")} · ${n(r.scene_runs,"scene run")} · ${im}`;
@@ -783,7 +824,7 @@ function histShow(){
   const rows=HIST.filter(r=>(f==="all"||r.type===f)&&(!q||[r.title,r.folder,r.created,(r.categories||[]).join(" "),(r.models||[]).join(" "),(r.selected||[]).map(x=>x.text).join(" ")].join(" ").toLowerCase().includes(q)));
   const cost=rows.reduce((a,r)=>a+(r.cost_inr||0),0);
   $("#htot").textContent=`${rows.length} run${rows.length===1?"":"s"} · total cost ${inr(cost)}`;
-  const selLabel={ig:"Prompt",jw:"Last scene",r1:"Selected prompt"};
+  const selLabel={ig:"Prompt",ed:"Prompt",jw:"Last scene",r1:"Selected prompt"};
   $("#hlist").innerHTML=rows.length?rows.map(r=>{
     const more=((r.categories||[]).length?`<div class="hm">${r.categories.map(c=>esc(c).replace(/ &gt; /g," > ")).join(", ")}</div>`:"")
       +(r.selected||[]).map(x=>`<div class="hm"><b>${selLabel[r.type]||"Selected scene"}${r.selected.length>1?" ("+esc(x.photo)+")":""}:</b> <span title="${esc(x.text)}">${esc(x.text.slice(0,260))}${x.text.length>260?"...":""}</span></div>`).join("");
@@ -805,6 +846,7 @@ $("#hlist").addEventListener("click",e=>{
   const o=e.target.closest("[data-hopen]"); if(!o)return;
   const [kind,...rest]=o.dataset.hopen.split(":"), folder=rest.join(":");
   if(kind==="ig"){$('nav button[data-tab="ig"]').click(); igOpen(folder)}
+  else if(kind==="ed"){$('nav button[data-tab="ed"]').click(); edOpen(folder)}
   else if(kind==="jw"){$('nav button[data-tab="jw"]').click(); jwOpen(folder)}
   else if(kind==="r1"){$('nav button[data-tab="r1"]').click(); r1Open(folder)}
   else if(kind==="r2"){$('nav button[data-tab="r2"]').click(); rOpen("r2",folder)}
@@ -1102,6 +1144,144 @@ function igRender(){
     ${it.running?`<div class="ph" style="aspect-ratio:${w}/${h};width:160px;margin-top:8px"><div class="spin"></div>Generating...</div>`:""}
     ${batches.map(b=>{const rs=it.images.filter(r=>(r.batch||1)===b).sort((x,y)=>(x.prompt_no||1)-(y.prompt_no||1)||(x.model_no||1)-(y.model_no||1)||x.n-y.n);
       return `<div class="hint" style="margin:12px 0 6px"><b>Set ${b}</b> · ${rs.length} result${rs.length===1?"":"s"}</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:12px">${rs.map(igCard).join("")}</div>`}).join("")}
+    </div>`}).join("");
+}
+/* ================= Editorial (your prompts inserted into a master prompt x image models -> one result per combination) ================= */
+let EDO=null, ED={folder:"",job:null}, edfiles=[], edtimer=null, edready=false;
+const edBusy=()=>!!(ED.job&&ED.job.items.some(i=>i.running));
+const edPromptEls=()=>$$("#edprompts textarea");
+const edPromptVals=()=>edPromptEls().map(t=>t.value.trim()).filter(Boolean);
+const edChoiceVals=()=>$$("#edmodels input:checked").map(c=>c.value);
+function edAddPrompt(text){
+  const n=edPromptEls().length+1, d=document.createElement("div"); d.className="edpr"; d.style.margin="0 0 10px";
+  d.innerHTML=`<div class="hint" style="display:flex;justify-content:space-between;margin:0 0 3px"><b class="edpn">Prompt ${n}</b><span><span class="edcc">0</span> characters <button type="button" class="ghost" data-edrmp title="Remove this prompt" style="padding:0 7px;margin-left:6px">&times;</button></span></div><textarea style="min-height:${n===1?150:110}px" placeholder="Write an image prompt here"></textarea>`;
+  d.querySelector("textarea").value=text||"";
+  $("#edprompts").appendChild(d); edRenumber();
+}
+function edRenumber(){
+  $$("#edprompts .edpr").forEach((d,i)=>{d.querySelector(".edpn").textContent="Prompt "+(i+1); d.querySelector(".edcc").textContent=d.querySelector("textarea").value.length.toLocaleString("en-IN"); d.querySelector("[data-edrmp]").classList.toggle("hide",$$("#edprompts .edpr").length<2)});
+}
+async function edInit(){
+  if(edready)return; edready=true;
+  try{EDO=await api("/api/ed/options")}catch(e){$("#edmsg").textContent=e.message;edready=false;return}
+  $("#edmodels").innerHTML=EDO.image_choices.map(c=>`<label class="hint" style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" value="${c.id}" ${c.id==="sunburst-low"?"checked":""}> <span>${esc(c.label)}</span></label>`).join("");
+  $("#edsize").innerHTML=EDO.sizes.map(x=>`<option value="${x.id}" ${x.id==="1088x1360"?"selected":""}>${esc(x.label)}</option>`).join("");
+  EDO.master_default=EDO.master; $("#edmaster").value=EDO.master; edmcc();
+  $("#edmaster").addEventListener("input",()=>{edmcc();edRefresh()});
+  $("#edmreset").onclick=()=>{$("#edmaster").value=EDO.master_default;edmcc();edRefresh()};
+  edAddPrompt("");
+  $("#edmodels").addEventListener("change",edRefresh);
+  $("#edsize").addEventListener("input",edRefresh);
+  $("#edprompts").addEventListener("input",()=>{edRenumber();edRefresh()});
+  $("#edprompts").addEventListener("click",e=>{const b=e.target.closest("[data-edrmp]"); if(b){b.closest(".edpr").remove();edRenumber();edRefresh()}});
+  $("#edaddp").onclick=()=>{edAddPrompt("");edRefresh()};
+  $("#edfile").onchange=e=>{edAdd(e.target.files);e.target.value=""};
+  const d=$("#eddrop");
+  ["dragover","dragenter"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add("over")}));
+  ["dragleave","drop"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove("over")}));
+  d.addEventListener("drop",e=>edAdd(e.dataTransfer.files));
+  $("#edthumbs").addEventListener("click",e=>{const b=e.target.closest("[data-edrm]"); if(b){e.preventDefault();edfiles.splice(+b.dataset.edrm,1);edThumbs();edRefresh()}});
+  document.querySelectorAll('input[name="edmode"]').forEach(r=>r.addEventListener("change",edRefresh));
+  $("#edgo").onclick=()=>edGo(""); $("#edNew").onclick=edReset;
+  $("#edout").addEventListener("click",e=>{const m=e.target.closest("[data-edmore]"); if(m)edGo(m.dataset.edmore)});
+  edRefresh();
+}
+function edmcc(){
+  const v=$("#edmaster").value, n=v.split(EDO.marker).length-1;
+  $("#cc_edmaster").textContent=v.length.toLocaleString("en-IN");
+  $("#edmwarn").textContent=n===1?"":(n===0?"The master prompt has no {{USER_PROMPT}} line.":"The master prompt has more than one {{USER_PROMPT}} line.");
+}
+const edMasterOk=()=>$("#edmaster").value.split(EDO.marker).length-1===1;
+function edAdd(list){for(const f of Array.from(list||[])){ if(!/^image\//.test(f.type))continue; f._url=URL.createObjectURL(f); edfiles.push(f)} edThumbs(); edRefresh()}
+function edThumbs(){
+  $("#edthumbs").innerHTML=edfiles.map((f,i)=>`<figure style="margin:0;position:relative"><img src="${f._url}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px"><button type="button" class="ghost" data-edrm="${i}" title="Remove" style="position:absolute;top:2px;right:2px;padding:0 6px;font-size:14px;line-height:1.3">&times;</button></figure>`).join("");
+  $("#edmodebox").classList.toggle("hide",edfiles.length<2);
+}
+function edReset(){
+  clearTimeout(edtimer); ED={folder:"",job:null}; edfiles=[]; edThumbs(); $("#edname").value="";
+  $("#edout").classList.add("hide"); $("#edmsg").textContent=""; edRender(); edRefresh();
+}
+function edJobs(){
+  if(ED.folder&&ED.job)return ED.job.items.length;
+  const mode=(document.querySelector('input[name="edmode"]:checked')||{}).value;
+  return mode==="together"&&edfiles.length>1?1:edfiles.length;
+}
+function edRefresh(){
+  if(!EDO)return;
+  const has=!!(ED.folder&&ED.job), busy=edBusy();
+  $("#edUpload").classList.toggle("hide",has); $("#edHasRun").classList.toggle("hide",!has);
+  const P=edPromptVals().length, M=edChoiceVals(), jobs=edJobs(), total=jobs*P*M.length;
+  if(has)$("#edHasRun").textContent=`${ED.job.items.length} photo job${ED.job.items.length===1?"":"s"} in this run. Change the prompts, models or size and press the button to make more images (every result is kept).`;
+  const [w,h]=$("#edsize").value.split("x").map(Number), px=w*h/1048576;
+  let est=0; M.forEach(id=>{const c=EDO.image_choices.find(x=>x.id===id)||{est_inr_1024:0}; est+=jobs*P*c.est_inr_1024*(c.flat?1:px)});
+  const over=total>EDO.max_combos;
+  $("#edgo").disabled=!(P&&M.length&&jobs&&!busy&&!over&&edMasterOk()); $("#edgo").textContent=has?"Make more images":"Make the images";
+  $("#edest").innerHTML=(jobs&&P&&M.length)?`${jobs} photo job${jobs===1?"":"s"} × ${P} prompt${P===1?"":"s"} × ${M.length} model${M.length===1?"":"s"} = <b>${total} image${total===1?"":"s"}</b> · rough estimate <b>≈ ${inr(est)}</b>${over?` <span class="err">Limit is ${EDO.max_combos} per request.</span>`:""}`:(M.length?"":"Tick at least one image model.");
+  if(has){$("#edLabel").textContent=ED.job.name||"Editorial run"; $("#edCost").textContent="cost so far "+inr(ED.job.total_inr||0); $("#edCost").classList.remove("hide")}
+  else{$("#edLabel").textContent="New editorial run"; $("#edCost").classList.add("hide")}
+}
+async function edGo(indexes){
+  if(typeof indexes!=="string")indexes="";
+  $("#edmsg").textContent=""; $("#edgo").disabled=true;
+  try{
+    const fd=new FormData(); fd.append("prompts",JSON.stringify(edPromptVals())); fd.append("master",$("#edmaster").value); fd.append("size",$("#edsize").value); fd.append("image_choices",JSON.stringify(edChoiceVals()));
+    if(!ED.folder){
+      edfiles.forEach(f=>fd.append("images",f)); fd.append("name",$("#edname").value.trim());
+      fd.append("mode",(document.querySelector('input[name="edmode"]:checked')||{}).value||"separate");
+      const c=await api("/api/ed/run",{method:"POST",body:fd}); ED.folder=c.folder;
+    }else{ fd.append("indexes",indexes); await api(`/api/ed/${encodeURIComponent(ED.folder)}/image`,{method:"POST",body:fd}) }
+    edPoll();
+  }catch(e){$("#edmsg").textContent=e.message; edRefresh()}
+}
+function edPoll(){
+  clearTimeout(edtimer);
+  const tick=async()=>{
+    try{ED.job=await api("/api/ed/"+encodeURIComponent(ED.folder)); edRender(); if(edBusy()){edtimer=setTimeout(tick,2000)}}
+    catch(e){edtimer=setTimeout(tick,4000)}
+  };
+  tick();
+}
+async function edOpen(folder){
+  clearTimeout(edtimer); ED={folder,job:null}; edfiles=[];
+  await edInit();
+  try{ED.job=await api("/api/ed/"+encodeURIComponent(folder))}catch(e){$("#edmsg").textContent=e.message;return}
+  const ps=ED.job.prompts||(ED.job.prompt?[ED.job.prompt]:[]);
+  $("#edprompts").innerHTML=""; (ps.length?ps:[""]).forEach(p=>edAddPrompt(p));
+  if(ED.job.master){$("#edmaster").value=ED.job.master; edmcc()}
+  const cs=ED.job.choices||(ED.job.choice?[ED.job.choice]:[]);
+  $$("#edmodels input").forEach(c=>{c.checked=cs.includes(c.value)}); if(!edChoiceVals().length){const f=$("#edmodels input"); if(f)f.checked=true}
+  if(ED.job.size)$("#edsize").value=ED.job.size;
+  edRender(); if(edBusy())edPoll();
+}
+function edCard(r){
+  const up=r.user_prompt||"";
+  return `<div style="display:flex;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)">
+    <figure style="width:240px;margin:0"><img src="${esc(r.url)}" alt=""><figcaption><b>Prompt ${r.prompt_no||1} · ${esc(edLabel(r))}</b><br>cost <b>${inr(r.cost_inr)}</b><br>
+      <span class="hint">Model: ${esc(r.image_model)} · ${esc(r.quality)}<br>${esc(r.size)} · ${esc(r.created)} · image #${r.n}${r.usage&&(r.usage.input_tokens||r.usage.output_tokens)?`<br>tokens in ${(r.usage.input_tokens||0).toLocaleString("en-IN")} · out ${(r.usage.output_tokens||0).toLocaleString("en-IN")}`:""}</span></figcaption></figure>
+    <div style="flex:1;min-width:260px">
+      <div class="hint" style="margin:0 0 6px"><b>Your prompt (inserted into the master prompt)</b></div>
+      <div style="font-size:13.5px;white-space:pre-wrap;max-height:140px;overflow:auto">${esc(up)}</div>
+      <details style="margin-top:10px"><summary style="cursor:pointer;display:inline-block;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:13px">View the full prompt used</summary>
+        <div class="hint" style="margin:8px 0 4px">Final prompt sent to the image model · ${r.prompt.length.toLocaleString("en-IN")} characters</div>
+        <pre style="white-space:pre-wrap;font-size:12.5px;max-height:420px;overflow:auto;margin:0">${esc(r.prompt)}</pre></details></div></div>`;
+}
+function edLabel(r){const c=EDO&&EDO.image_choices.find(x=>x.id===r.choice); return c?c.label:(r.image_model+" "+r.quality)}
+function edRender(){
+  const j=ED.job; edRefresh();
+  if(!j){$("#edout").classList.add("hide");return}
+  $("#edout").classList.remove("hide");
+  const [w,h]=(j.size||"1088x1360").split("x").map(Number);
+  $("#edout").innerHTML=j.items.map((it,i)=>{
+    const batches=[...new Set(it.images.map(r=>r.batch||1))].sort((a,b)=>b-a);
+    return `<div class="r1photo"><div class="r1head">
+    ${it.input_urls.slice(0,6).map(u=>`<figure style="width:56px;margin:0"><img src="${esc(u)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:6px"></figure>`).join("")}
+    <b>${j.items.length>1||j.mode==="together"?"Job "+(i+1):"Photo"}</b><span class="hint">${esc(it.orig_name)}</span>
+    <button class="ghost" data-edmore="${i}" ${edBusy()||!edPromptVals().length||!edChoiceVals().length?"disabled":""}>Make more for this photo with the current prompts/models</button>
+    ${it.running?`<span class="chip run">${it.running} image${it.running===1?"":"s"} still being made...</span>`:""}</div>
+    ${(it.errors||[]).map(e=>`<div class="err">Prompt ${e.prompt_no} · ${esc(e.label)}: ${esc(e.error)}</div>`).join("")||(it.error&&!it.running?`<div class="err">${esc(it.error)}</div>`:"")}
+    ${it.running?`<div class="ph" style="aspect-ratio:${w}/${h};width:160px;margin-top:8px"><div class="spin"></div>Generating...</div>`:""}
+    ${batches.map(b=>{const rs=it.images.filter(r=>(r.batch||1)===b).sort((x,y)=>(x.prompt_no||1)-(y.prompt_no||1)||(x.model_no||1)-(y.model_no||1)||x.n-y.n);
+      return `<div class="hint" style="margin:12px 0 6px"><b>Set ${b}</b> · ${rs.length} result${rs.length===1?"":"s"}</div><div style="display:flex;flex-direction:column;gap:12px">${rs.map(edCard).join("")}</div>`}).join("")}
     </div>`}).join("");
 }
 r1Init();   /* R1 is the first tab now */
