@@ -1256,10 +1256,10 @@ async function edOpen(folder){
 function edCard(r){
   const up=r.user_prompt||"";
   return `<div style="display:flex;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)">
-    <figure style="width:240px;margin:0"><img src="${esc(r.url)}" alt=""><figcaption><b>Prompt ${r.prompt_no||1} · ${esc(edLabel(r))}</b><br>cost <b>${inr(r.cost_inr)}</b><br>
+    <figure style="width:240px;margin:0"><img src="${esc(r.url)}" alt=""><figcaption><b>Set ${r.batch||1} · Prompt ${r.prompt_no||1}<br>${esc(edLabel(r))}</b><br>cost <b>${inr(r.cost_inr)}</b><br>
       <span class="hint">Model: ${esc(r.image_model)} · ${esc(r.quality)}<br>${esc(r.size)} · ${esc(r.created)} · image #${r.n}${r.usage&&(r.usage.input_tokens||r.usage.output_tokens)?`<br>tokens in ${(r.usage.input_tokens||0).toLocaleString("en-IN")} · out ${(r.usage.output_tokens||0).toLocaleString("en-IN")}`:""}</span></figcaption></figure>
     <div style="flex:1;min-width:260px">
-      <div class="hint" style="margin:0 0 6px"><b>Your prompt (inserted into the master prompt)</b></div>
+      <div class="hint" style="margin:0 0 6px"><b>Set ${r.batch||1} · Prompt ${r.prompt_no||1}: the text inserted into the master prompt for this image</b> · file ${esc(r.file)}</div>
       <div style="font-size:13.5px;white-space:pre-wrap;max-height:140px;overflow:auto">${esc(up)}</div>
       <details style="margin-top:10px"><summary style="cursor:pointer;display:inline-block;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:13px">View the full prompt used</summary>
         <div class="hint" style="margin:8px 0 4px">Final prompt sent to the image model · ${r.prompt.length.toLocaleString("en-IN")} characters</div>

@@ -179,8 +179,6 @@ def _check(prompts_json: str, choices_json: str, size: str, photos: int, master:
     master = (master or "").strip() or default_master()
     if master.count(MARKER) != 1:
         raise HTTPException(400, f"The master prompt must contain the line {MARKER} exactly once: it is where your prompt is inserted.")
-    if any(len(compose(master, p)) > 30000 for p in prompts):
-        raise HTTPException(400, "A prompt is too long (the master prompt plus your prompt may not exceed 30,000 characters).")
     if not choices or any(c not in IMAGE_CHOICES for c in choices):
         raise HTTPException(400, "Choose at least one image model.")
     core._check_size(size)

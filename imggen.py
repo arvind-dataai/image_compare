@@ -165,8 +165,6 @@ def _check(prompts_json: str, choices_json: str, size: str, photos: int) -> tupl
     choices = list(dict.fromkeys(str(c) for c in choices))
     if not prompts:
         raise HTTPException(400, "Write at least one prompt.")
-    if any(len(p) > 30000 for p in prompts):
-        raise HTTPException(400, "A prompt is too long (limit 30,000 characters).")
     if not choices or any(c not in IMAGE_CHOICES for c in choices):
         raise HTTPException(400, "Choose at least one image model.")
     core._check_size(size)
