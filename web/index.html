@@ -128,6 +128,7 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed}
   <button data-tab="jw">Jewellery</button>
   <button data-tab="ig">Image</button>
   <button data-tab="ed">Editorial</button>
+  <button data-tab="am">AI model</button>
   <button data-tab="hist">History</button>
 </nav>
 
@@ -275,7 +276,7 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed}
   <button class="ghost" id="edNew">Start a new run</button>
  </div>
  <div class="stepcard s1">
-  <div class="stephead"><span class="num">1</span><div><b>Your prompts are inserted into the master prompt: make the editorial images</b><div class="hint" style="margin:0">Each prompt you write is placed into the master prompt at the {{USER_PROMPT}} line (after the first two paragraphs, before "Concept High-End Editorial..."), then sent with the photo. Each prompt and model combination becomes its own result.</div></div></div>
+  <div class="stephead"><span class="num">1</span><div><b>Your prompts are inserted into the master prompt: make the editorial images</b><div class="hint" style="margin:0">Each prompt you write is placed into the master prompt at the {{USER_PROMPT}} line (after the first two paragraphs, before "Reference Image Cleanup..."), then sent with the photo. Each prompt and model combination becomes its own result.</div></div></div>
   <div class="form">
    <div>
     <div id="edUpload">
@@ -307,6 +308,45 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed}
   <div id="edout" class="hide" style="margin-top:14px"></div>
  </div>
 </section>
+<section id="tab-am" class="hide">
+ <div class="hero-lite">
+  <span class="t" id="amLabel">New AI model run</span>
+  <span class="chip hide" id="amCost"></span>
+  <button class="ghost" id="amNew">Start a new run</button>
+ </div>
+ <div class="stepcard s1">
+  <div class="stephead"><span class="num">1</span><div><b>Your prompts are inserted into the master prompt: make the images</b><div class="hint" style="margin:0">Each prompt you write is placed into the master prompt at the {{USER_PROMPT}} line (after the first two paragraphs, before "Reference Image Cleanup..."), then sent with the photo. Each prompt and model combination becomes its own result.</div></div></div>
+  <div class="form">
+   <div>
+    <div id="amUpload">
+     <h2>Photo(s) <span class="hint">(one or many)</span></h2>
+     <label class="drop" id="amdrop"><input type="file" id="amfile" accept="image/png,image/jpeg,image/webp" multiple class="hide">
+       <div>Click or drop photos here (PNG, JPEG, WEBP)</div></label>
+     <div id="amthumbs" class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px"></div>
+     <div id="ammodebox" class="hide" style="margin-top:8px">
+       <label class="hint" style="display:block"><input type="radio" name="ammode" value="separate" checked> One result set for each photo</label>
+       <label class="hint" style="display:block"><input type="radio" name="ammode" value="together"> Send all photos together as references for ONE result set</label>
+     </div>
+     <input id="amname" type="text" placeholder="Run name (optional)" style="margin-top:8px;width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px">
+    </div>
+    <div id="amHasRun" class="hint hide"></div>
+    <div class="sub" style="margin:14px 0 4px">Image models <span class="hint">(tick one or several)</span></div>
+    <div id="ammodels" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px"></div>
+    <div class="sub" style="margin:12px 0 3px">Size</div><select id="amsize"></select>
+   </div>
+   <div>
+    <h2>Your prompts <button class="ghost" id="amaddp" style="float:right;padding:2px 10px;font-size:12.5px">+ Add prompt</button></h2>
+    <div id="amprompts"></div>
+    <details id="ammasterbox" style="margin-top:6px"><summary class="hint" style="cursor:pointer"><b>Master prompt</b> (your prompts go where the line <code>{{USER_PROMPT}}</code> is)</summary>
+     <textarea id="ammaster" style="min-height:320px;margin-top:6px"></textarea>
+     <div class="cc"><span id="cc_ammaster">0</span> characters · <button type="button" class="ghost" id="ammreset" style="padding:1px 9px;font-size:12.5px">Reset to default</button> <span id="ammwarn" class="err"></span></div>
+     <p class="hint">Move the <code>{{USER_PROMPT}}</code> line to change where your prompt is inserted. It must appear exactly once.</p></details>
+   </div>
+  </div>
+  <div class="runrow"><button class="primary" id="amgo" disabled>Make the images</button><span class="est" id="amest"></span><span class="msg" id="ammsg"></span></div>
+  <div id="amout" class="hide" style="margin-top:14px"></div>
+ </div>
+</section>
 
 <!-- ============ HISTORY ============ -->
 <section id="tab-hist" class="hide">
@@ -319,6 +359,7 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed}
             <label><input type="radio" name="hfilter" value="jw">Jewellery</label>
     <label><input type="radio" name="hfilter" value="ig">Image</label>
     <label><input type="radio" name="hfilter" value="ed">Editorial</label>
+    <label><input type="radio" name="hfilter" value="am">AI model</label>
        </div>
    <input id="hsearch" type="text" placeholder="Search prompt, name, category or folder" style="flex:1;min-width:200px">
    <button class="ghost" id="hreload">Refresh</button>
@@ -345,8 +386,8 @@ async function api(path,opts){
 /* ---------- tabs ---------- */
 $$("nav button").forEach(b=>b.onclick=()=>{
   $$("nav button").forEach(x=>x.classList.toggle("on",x===b));
-  ["r1","r2","jw","ig","ed","hist"].forEach(t=>$("#tab-"+t).classList.toggle("hide",t!==b.dataset.tab));
-  if(b.dataset.tab==="r1")r1Init(); if(b.dataset.tab==="jw")jwInit(); if(b.dataset.tab==="ig")igInit(); if(b.dataset.tab==="ed")edInit(); if(b.dataset.tab==="r2")rInit("r2"); if(b.dataset.tab==="hist")loadHist();
+  ["r1","r2","jw","ig","ed","am","hist"].forEach(t=>$("#tab-"+t).classList.toggle("hide",t!==b.dataset.tab));
+  if(b.dataset.tab==="r1")r1Init(); if(b.dataset.tab==="jw")jwInit(); if(b.dataset.tab==="ig")igInit(); if(b.dataset.tab==="ed")edInit(); if(b.dataset.tab==="am")amInit(); if(b.dataset.tab==="r2")rInit("r2"); if(b.dataset.tab==="hist")loadHist();
 });
 
 /* ---------- lightbox ---------- */
@@ -811,10 +852,10 @@ async function rLoadLib(kind){
 
 /* ================= HISTORY ================= */
 let HIST=[];
-const HKIND={r1:"R1",r2:"R2",jw:"Jewellery",ig:"Image",ed:"Editorial"};
+const HKIND={r1:"R1",r2:"R2",jw:"Jewellery",ig:"Image",ed:"Editorial",am:"AI model"};
 function histCounts(r){
   const n=(k,w)=>`${k} ${w}${k===1?"":"s"}`, im=`<b>${r.images_done}</b> image${r.images_done===1?"":"s"}`;
-  if(r.type==="ig"||r.type==="ed")return `<b>${r.photos}</b> job${r.photos===1?"":"s"} · ${im}`;
+  if(r.type==="ig"||r.type==="ed"||r.type==="am")return `<b>${r.photos}</b> job${r.photos===1?"":"s"} · ${im}`;
   if(r.type==="jw")return `<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${n(r.scene_runs,"scene")} · ${im}`;
   if(r.type==="r1")return `<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${n(r.prompt_runs,"prompt run")} · ${im}`;
   return `<b>${r.photos}</b> photo${r.photos===1?"":"s"} · ${n(r.id_runs,"identification")} · ${n(r.scene_runs,"scene run")} · ${im}`;
@@ -824,7 +865,7 @@ function histShow(){
   const rows=HIST.filter(r=>(f==="all"||r.type===f)&&(!q||[r.title,r.folder,r.created,(r.categories||[]).join(" "),(r.models||[]).join(" "),(r.selected||[]).map(x=>x.text).join(" ")].join(" ").toLowerCase().includes(q)));
   const cost=rows.reduce((a,r)=>a+(r.cost_inr||0),0);
   $("#htot").textContent=`${rows.length} run${rows.length===1?"":"s"} · total cost ${inr(cost)}`;
-  const selLabel={ig:"Prompt",ed:"Prompt",jw:"Last scene",r1:"Selected prompt"};
+  const selLabel={ig:"Prompt",ed:"Prompt",am:"Prompt",jw:"Last scene",r1:"Selected prompt"};
   $("#hlist").innerHTML=rows.length?rows.map(r=>{
     const more=((r.categories||[]).length?`<div class="hm">${r.categories.map(c=>esc(c).replace(/ &gt; /g," > ")).join(", ")}</div>`:"")
       +(r.selected||[]).map(x=>`<div class="hm"><b>${selLabel[r.type]||"Selected scene"}${r.selected.length>1?" ("+esc(x.photo)+")":""}:</b> <span title="${esc(x.text)}">${esc(x.text.slice(0,260))}${x.text.length>260?"...":""}</span></div>`).join("");
@@ -847,6 +888,7 @@ $("#hlist").addEventListener("click",e=>{
   const [kind,...rest]=o.dataset.hopen.split(":"), folder=rest.join(":");
   if(kind==="ig"){$('nav button[data-tab="ig"]').click(); igOpen(folder)}
   else if(kind==="ed"){$('nav button[data-tab="ed"]').click(); edOpen(folder)}
+  else if(kind==="am"){$('nav button[data-tab="am"]').click(); amOpen(folder)}
   else if(kind==="jw"){$('nav button[data-tab="jw"]').click(); jwOpen(folder)}
   else if(kind==="r1"){$('nav button[data-tab="r1"]').click(); r1Open(folder)}
   else if(kind==="r2"){$('nav button[data-tab="r2"]').click(); rOpen("r2",folder)}
@@ -1282,6 +1324,144 @@ function edRender(){
     ${it.running?`<div class="ph" style="aspect-ratio:${w}/${h};width:160px;margin-top:8px"><div class="spin"></div>Generating...</div>`:""}
     ${batches.map(b=>{const rs=it.images.filter(r=>(r.batch||1)===b).sort((x,y)=>(x.prompt_no||1)-(y.prompt_no||1)||(x.model_no||1)-(y.model_no||1)||x.n-y.n);
       return `<div class="hint" style="margin:12px 0 6px"><b>Set ${b}</b> · ${rs.length} result${rs.length===1?"":"s"}</div><div style="display:flex;flex-direction:column;gap:12px">${rs.map(edCard).join("")}</div>`}).join("")}
+    </div>`}).join("");
+}
+/* ================= AI model (your prompts inserted into a master prompt x image models -> one result per combination) ================= */
+let AMO=null, AM={folder:"",job:null}, amfiles=[], amtimer=null, amready=false;
+const amBusy=()=>!!(AM.job&&AM.job.items.some(i=>i.running));
+const amPromptEls=()=>$$("#amprompts textarea");
+const amPromptVals=()=>amPromptEls().map(t=>t.value.trim()).filter(Boolean);
+const amChoiceVals=()=>$$("#ammodels input:checked").map(c=>c.value);
+function amAddPrompt(text){
+  const n=amPromptEls().length+1, d=document.createElement("div"); d.className="ampr"; d.style.margin="0 0 10px";
+  d.innerHTML=`<div class="hint" style="display:flex;justify-content:space-between;margin:0 0 3px"><b class="ampn">Prompt ${n}</b><span><span class="amcc">0</span> characters <button type="button" class="ghost" data-amrmp title="Remove this prompt" style="padding:0 7px;margin-left:6px">&times;</button></span></div><textarea style="min-height:${n===1?150:110}px" placeholder="Write an image prompt here"></textarea>`;
+  d.querySelector("textarea").value=text||"";
+  $("#amprompts").appendChild(d); amRenumber();
+}
+function amRenumber(){
+  $$("#amprompts .ampr").forEach((d,i)=>{d.querySelector(".ampn").textContent="Prompt "+(i+1); d.querySelector(".amcc").textContent=d.querySelector("textarea").value.length.toLocaleString("en-IN"); d.querySelector("[data-amrmp]").classList.toggle("hide",$$("#amprompts .ampr").length<2)});
+}
+async function amInit(){
+  if(amready)return; amready=true;
+  try{AMO=await api("/api/am/options")}catch(e){$("#ammsg").textContent=e.message;amready=false;return}
+  $("#ammodels").innerHTML=AMO.image_choices.map(c=>`<label class="hint" style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" value="${c.id}" ${c.id==="sunburst-low"?"checked":""}> <span>${esc(c.label)}</span></label>`).join("");
+  $("#amsize").innerHTML=AMO.sizes.map(x=>`<option value="${x.id}" ${x.id==="1088x1360"?"selected":""}>${esc(x.label)}</option>`).join("");
+  AMO.master_default=AMO.master; $("#ammaster").value=AMO.master; ammcc();
+  $("#ammaster").addEventListener("input",()=>{ammcc();amRefresh()});
+  $("#ammreset").onclick=()=>{$("#ammaster").value=AMO.master_default;ammcc();amRefresh()};
+  amAddPrompt("");
+  $("#ammodels").addEventListener("change",amRefresh);
+  $("#amsize").addEventListener("input",amRefresh);
+  $("#amprompts").addEventListener("input",()=>{amRenumber();amRefresh()});
+  $("#amprompts").addEventListener("click",e=>{const b=e.target.closest("[data-amrmp]"); if(b){b.closest(".ampr").remove();amRenumber();amRefresh()}});
+  $("#amaddp").onclick=()=>{amAddPrompt("");amRefresh()};
+  $("#amfile").onchange=e=>{amAdd(e.target.files);e.target.value=""};
+  const d=$("#amdrop");
+  ["dragover","dragenter"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add("over")}));
+  ["dragleave","drop"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove("over")}));
+  d.addEventListener("drop",e=>amAdd(e.dataTransfer.files));
+  $("#amthumbs").addEventListener("click",e=>{const b=e.target.closest("[data-amrm]"); if(b){e.preventDefault();amfiles.splice(+b.dataset.amrm,1);amThumbs();amRefresh()}});
+  document.querySelectorAll('input[name="ammode"]').forEach(r=>r.addEventListener("change",amRefresh));
+  $("#amgo").onclick=()=>amGo(""); $("#amNew").onclick=amReset;
+  $("#amout").addEventListener("click",e=>{const m=e.target.closest("[data-ammore]"); if(m)amGo(m.dataset.ammore)});
+  amRefresh();
+}
+function ammcc(){
+  const v=$("#ammaster").value, n=v.split(AMO.marker).length-1;
+  $("#cc_ammaster").textContent=v.length.toLocaleString("en-IN");
+  $("#ammwarn").textContent=n===1?"":(n===0?"The master prompt has no {{USER_PROMPT}} line.":"The master prompt has more than one {{USER_PROMPT}} line.");
+}
+const amMasterOk=()=>$("#ammaster").value.split(AMO.marker).length-1===1;
+function amAdd(list){for(const f of Array.from(list||[])){ if(!/^image\//.test(f.type))continue; f._url=URL.createObjectURL(f); amfiles.push(f)} amThumbs(); amRefresh()}
+function amThumbs(){
+  $("#amthumbs").innerHTML=amfiles.map((f,i)=>`<figure style="margin:0;position:relative"><img src="${f._url}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px"><button type="button" class="ghost" data-amrm="${i}" title="Remove" style="position:absolute;top:2px;right:2px;padding:0 6px;font-size:14px;line-height:1.3">&times;</button></figure>`).join("");
+  $("#ammodebox").classList.toggle("hide",amfiles.length<2);
+}
+function amReset(){
+  clearTimeout(amtimer); AM={folder:"",job:null}; amfiles=[]; amThumbs(); $("#amname").value="";
+  $("#amout").classList.add("hide"); $("#ammsg").textContent=""; amRender(); amRefresh();
+}
+function amJobs(){
+  if(AM.folder&&AM.job)return AM.job.items.length;
+  const mode=(document.querySelector('input[name="ammode"]:checked')||{}).value;
+  return mode==="together"&&amfiles.length>1?1:amfiles.length;
+}
+function amRefresh(){
+  if(!AMO)return;
+  const has=!!(AM.folder&&AM.job), busy=amBusy();
+  $("#amUpload").classList.toggle("hide",has); $("#amHasRun").classList.toggle("hide",!has);
+  const P=amPromptVals().length, M=amChoiceVals(), jobs=amJobs(), total=jobs*P*M.length;
+  if(has)$("#amHasRun").textContent=`${AM.job.items.length} photo job${AM.job.items.length===1?"":"s"} in this run. Change the prompts, models or size and press the button to make more images (every result is kept).`;
+  const [w,h]=$("#amsize").value.split("x").map(Number), px=w*h/1048576;
+  let est=0; M.forEach(id=>{const c=AMO.image_choices.find(x=>x.id===id)||{est_inr_1024:0}; est+=jobs*P*c.est_inr_1024*(c.flat?1:px)});
+  const over=total>AMO.max_combos;
+  $("#amgo").disabled=!(P&&M.length&&jobs&&!busy&&!over&&amMasterOk()); $("#amgo").textContent=has?"Make more images":"Make the images";
+  $("#amest").innerHTML=(jobs&&P&&M.length)?`${jobs} photo job${jobs===1?"":"s"} × ${P} prompt${P===1?"":"s"} × ${M.length} model${M.length===1?"":"s"} = <b>${total} image${total===1?"":"s"}</b> · rough estimate <b>≈ ${inr(est)}</b>${over?` <span class="err">Limit is ${AMO.max_combos} per request.</span>`:""}`:(M.length?"":"Tick at least one image model.");
+  if(has){$("#amLabel").textContent=AM.job.name||"AI model run"; $("#amCost").textContent="cost so far "+inr(AM.job.total_inr||0); $("#amCost").classList.remove("hide")}
+  else{$("#amLabel").textContent="New AI model run"; $("#amCost").classList.add("hide")}
+}
+async function amGo(indexes){
+  if(typeof indexes!=="string")indexes="";
+  $("#ammsg").textContent=""; $("#amgo").disabled=true;
+  try{
+    const fd=new FormData(); fd.append("prompts",JSON.stringify(amPromptVals())); fd.append("master",$("#ammaster").value); fd.append("size",$("#amsize").value); fd.append("image_choices",JSON.stringify(amChoiceVals()));
+    if(!AM.folder){
+      amfiles.forEach(f=>fd.append("images",f)); fd.append("name",$("#amname").value.trim());
+      fd.append("mode",(document.querySelector('input[name="ammode"]:checked')||{}).value||"separate");
+      const c=await api("/api/am/run",{method:"POST",body:fd}); AM.folder=c.folder;
+    }else{ fd.append("indexes",indexes); await api(`/api/am/${encodeURIComponent(AM.folder)}/image`,{method:"POST",body:fd}) }
+    amPoll();
+  }catch(e){$("#ammsg").textContent=e.message; amRefresh()}
+}
+function amPoll(){
+  clearTimeout(amtimer);
+  const tick=async()=>{
+    try{AM.job=await api("/api/am/"+encodeURIComponent(AM.folder)); amRender(); if(amBusy()){amtimer=setTimeout(tick,2000)}}
+    catch(e){amtimer=setTimeout(tick,4000)}
+  };
+  tick();
+}
+async function amOpen(folder){
+  clearTimeout(amtimer); AM={folder,job:null}; amfiles=[];
+  await amInit();
+  try{AM.job=await api("/api/am/"+encodeURIComponent(folder))}catch(e){$("#ammsg").textContent=e.message;return}
+  const ps=AM.job.prompts||(AM.job.prompt?[AM.job.prompt]:[]);
+  $("#amprompts").innerHTML=""; (ps.length?ps:[""]).forEach(p=>amAddPrompt(p));
+  if(AM.job.master){$("#ammaster").value=AM.job.master; ammcc()}
+  const cs=AM.job.choices||(AM.job.choice?[AM.job.choice]:[]);
+  $$("#ammodels input").forEach(c=>{c.checked=cs.includes(c.value)}); if(!amChoiceVals().length){const f=$("#ammodels input"); if(f)f.checked=true}
+  if(AM.job.size)$("#amsize").value=AM.job.size;
+  amRender(); if(amBusy())amPoll();
+}
+function amCard(r){
+  const up=r.user_prompt||"";
+  return `<div style="display:flex;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)">
+    <figure style="width:240px;margin:0"><img src="${esc(r.url)}" alt=""><figcaption><b>Set ${r.batch||1} · Prompt ${r.prompt_no||1}<br>${esc(amLabel(r))}</b><br>cost <b>${inr(r.cost_inr)}</b><br>
+      <span class="hint">Model: ${esc(r.image_model)} · ${esc(r.quality)}<br>${esc(r.size)} · ${esc(r.created)} · image #${r.n}${r.usage&&(r.usage.input_tokens||r.usage.output_tokens)?`<br>tokens in ${(r.usage.input_tokens||0).toLocaleString("en-IN")} · out ${(r.usage.output_tokens||0).toLocaleString("en-IN")}`:""}</span></figcaption></figure>
+    <div style="flex:1;min-width:260px">
+      <div class="hint" style="margin:0 0 6px"><b>Set ${r.batch||1} · Prompt ${r.prompt_no||1}: the text inserted into the master prompt for this image</b> · file ${esc(r.file)}</div>
+      <div style="font-size:13.5px;white-space:pre-wrap;max-height:140px;overflow:auto">${esc(up)}</div>
+      <details style="margin-top:10px"><summary style="cursor:pointer;display:inline-block;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:13px">View the full prompt used</summary>
+        <div class="hint" style="margin:8px 0 4px">Final prompt sent to the image model · ${r.prompt.length.toLocaleString("en-IN")} characters</div>
+        <pre style="white-space:pre-wrap;font-size:12.5px;max-height:420px;overflow:auto;margin:0">${esc(r.prompt)}</pre></details></div></div>`;
+}
+function amLabel(r){const c=AMO&&AMO.image_choices.find(x=>x.id===r.choice); return c?c.label:(r.image_model+" "+r.quality)}
+function amRender(){
+  const j=AM.job; amRefresh();
+  if(!j){$("#amout").classList.add("hide");return}
+  $("#amout").classList.remove("hide");
+  const [w,h]=(j.size||"1088x1360").split("x").map(Number);
+  $("#amout").innerHTML=j.items.map((it,i)=>{
+    const batches=[...new Set(it.images.map(r=>r.batch||1))].sort((a,b)=>b-a);
+    return `<div class="r1photo"><div class="r1head">
+    ${it.input_urls.slice(0,6).map(u=>`<figure style="width:56px;margin:0"><img src="${esc(u)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:6px"></figure>`).join("")}
+    <b>${j.items.length>1||j.mode==="together"?"Job "+(i+1):"Photo"}</b><span class="hint">${esc(it.orig_name)}</span>
+    <button class="ghost" data-ammore="${i}" ${amBusy()||!amPromptVals().length||!amChoiceVals().length?"disabled":""}>Make more for this photo with the current prompts/models</button>
+    ${it.running?`<span class="chip run">${it.running} image${it.running===1?"":"s"} still being made...</span>`:""}</div>
+    ${(it.errors||[]).map(e=>`<div class="err">Prompt ${e.prompt_no} · ${esc(e.label)}: ${esc(e.error)}</div>`).join("")||(it.error&&!it.running?`<div class="err">${esc(it.error)}</div>`:"")}
+    ${it.running?`<div class="ph" style="aspect-ratio:${w}/${h};width:160px;margin-top:8px"><div class="spin"></div>Generating...</div>`:""}
+    ${batches.map(b=>{const rs=it.images.filter(r=>(r.batch||1)===b).sort((x,y)=>(x.prompt_no||1)-(y.prompt_no||1)||(x.model_no||1)-(y.model_no||1)||x.n-y.n);
+      return `<div class="hint" style="margin:12px 0 6px"><b>Set ${b}</b> · ${rs.length} result${rs.length===1?"":"s"}</div><div style="display:flex;flex-direction:column;gap:12px">${rs.map(amCard).join("")}</div>`}).join("")}
     </div>`}).join("");
 }
 r1Init();   /* R1 is the first tab now */

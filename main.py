@@ -316,3 +316,5 @@ from imggen import router as imggen_router  # noqa: E402  (Image tab: photos + y
 app.include_router(imggen_router)
 from editorial import router as editorial_router  # noqa: E402  (Editorial tab: your prompts inserted into a master prompt)
 app.include_router(editorial_router)
+from aimodel import router as aimodel_router  # noqa: E402  (AI model tab: same as Editorial, different master prompt)
+app.include_router(aimodel_router)
