@@ -57,7 +57,7 @@ NANO_MODELS = {
 NANO_SIZE_FOR_QUALITY = {"low": "1K", "medium": "2K", "high": "4K"}
 
 # Meta Muse Image: flat price per successfully generated image (Meta pricing page), no quality levels.
-META_MODELS = {"muse-image-1.0": {"per_image": 0.01}}
+META_MODELS = {"muse-image-1.0": {"per_image": 0.01}, "muse-image-2.0": {"per_image": 0.01}}
 
 # Microsoft MAI Image (Microsoft Foundry, public preview): about USD per image at 1024x1024 (list price per 1,000 images / 1,000).
 MAI_MODELS = {"mai-image-2.7": {"per_image": 0.035}, "mai-image-2.7-flash": {"per_image": 0.0102}}

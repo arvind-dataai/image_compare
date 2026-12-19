@@ -6,6 +6,7 @@ CHOICES = {
     "flare-low": ("gpt-image-2.5-flare", "low", "Flare · low"),
     "nano": ("gemini-nano-banana-2.1", "low", "Nano Banana (1K)"),
     "muse": ("muse-image-1.0", "low", "Muse Image"),
+    "muse2": ("muse-image-2.0", "low", "Muse Image 2"),
     # extra models, offered in the Image tab only (see ALL)
     "sunburst-medium": ("gpt-image-2.5-sunburst", "medium", "Sunburst · medium"),
     "flare-medium": ("gpt-image-2.5-flare", "medium", "Flare · medium"),
@@ -19,7 +20,7 @@ CHOICES = {
     "mai-flash": ("mai-image-2.7-flash", "low", "Microsoft MAI Image 2.7 Flash"),
 }
 DEFAULT = "sunburst-low"
-BASIC = ("sunburst-low", "flare-low", "nano", "muse")      # what R1, R2 and the Jewellery tab offer
+BASIC = ("sunburst-low", "flare-low", "nano", "muse", "muse2")      # what R1, R2 and the Jewellery tab offer
 
 
 def pick(cid: str):
